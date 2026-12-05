@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahir Ahmed | Developer &amp; Competitive Programmer</title>
+    <meta
+      name="description"
+      content="Personal portfolio of Mahir Ahmed, a Computer Science student at BUET passionate about competitive programming, algorithms, software development, and game development."
+    />
+    <meta name="theme-color" content="#0B0D0B" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mahir Ahmed | Developer &amp; Competitive Programmer" />
+    <meta
+      property="og:description"
+      content="Personal portfolio of Mahir Ahmed, a Computer Science student at BUET passionate about competitive programming, algorithms, software development, and game development."
+    />
+    <meta property="og:image" content="/og-preview.svg" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mahir Ahmed | Developer &amp; Competitive Programmer" />
+    <meta
+      name="twitter:description"
+      content="Personal portfolio of Mahir Ahmed, a Computer Science student at BUET passionate about competitive programming, algorithms, software development, and game development."
+    />
+    <meta name="twitter:image" content="/og-preview.svg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(theme);
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
