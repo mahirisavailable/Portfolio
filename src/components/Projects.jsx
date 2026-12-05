@@ -1,0 +1,267 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Code2, ExternalLink, Github, Layers } from 'lucide-react';
+import { FEATURED_PROJECTS, SECONDARY_PROJECTS } from '../data/projects';
+
+export default function Projects() {
+  const prefersReducedMotion = useReducedMotion();
+
+  return (
+    <section
+      id="projects"
+      className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
+            <span>04 // FEATURED WORK</span>
+            <span className="h-px flex-1 bg-[var(--border)]" />
+          </div>
+
+          <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
+              Selected projects.
+            </h2>
+            <p className="max-w-md text-sm text-[var(--text-secondary)]">
+              Practical implementations across game logic, software concepts, and algorithmic problem-solving.
+            </p>
+          </div>
+
+          {/* Alternating Editorial Project Cards */}
+          <div className="space-y-10">
+            {FEATURED_PROJECTS.map((project, idx) => {
+              const reverse = idx % 2 === 1;
+              return (
+                <motion.article
+                  key={project.id}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                  className="group grid grid-cols-1 overflow-hidden border border-[var(--border)] bg-[var(--bg-card)] transition-colors duration-200 hover:border-[var(--border-strong)] lg:grid-cols-12"
+                >
+                  {/* Visual Preview */}
+                  <div
+                    className={`relative aspect-video overflow-hidden bg-[var(--bg-secondary)] lg:aspect-auto lg:min-h-[340px] lg:col-span-7 ${
+                      reverse ? 'lg:order-2 lg:border-l' : 'lg:border-r'
+                    } border-b border-[var(--border)] lg:border-b-0`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-60"
+                    />
+                    <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                      <span className="border border-white/15 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] tracking-widest text-[#F0F2EB] uppercase backdrop-blur-sm">
+                        Project {project.index}
+                      </span>
+                      {project.isDummyImage && (
+                        <span className="border border-[#B7F34A]/40 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] tracking-wider text-[#B7F34A] uppercase backdrop-blur-sm">
+                          Dummy Preview
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Content Panel */}
+                  <div
+                    className={`flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10 ${
+                      reverse ? 'lg:order-1' : ''
+                    }`}
+                  >
+                    <div>
+                      <span className="font-mono-tech text-[11px] tracking-wider text-[var(--accent-ink)] uppercase">
+                        {project.category}
+                      </span>
+
+                      <h3 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                        {project.description}
+                      </p>
+
+                      {project.note && (
+                        <p className="mt-3 font-mono-tech text-[11px] text-[var(--text-muted)]">
+                          // {project.note}
+                        </p>
+                      )}
+
+                      {/* Tech Tags or Concept Placeholder Tags */}
+                      <div className="mt-6 flex flex-wrap gap-2">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="border border-[var(--border)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--text-primary)]"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                        {project.placeholderTags?.map((tag) => (
+                          <span
+                            key={tag}
+                            className="border border-dashed border-[var(--border-strong)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--text-muted)]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Links */}
+                    <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-6">
+                      {project.links.repo && (
+                        <a
+                          href={project.links.repo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                        >
+                          <Github className="h-3.5 w-3.5" />
+                          <span>Repository</span>
+                        </a>
+                      )}
+
+                      {project.links.demo && (
+                        <a
+                          href={project.links.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
+                        >
+                          <span>{project.links.demoLabel || 'Live Demo'}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+
+                      {project.links.codeforces && (
+                        <a
+                          href={project.links.codeforces}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
+                        >
+                          <Code2 className="h-3.5 w-3.5" />
+                          <span>Codeforces</span>
+                        </a>
+                      )}
+
+                      {project.links.leetcode && (
+                        <a
+                          href={project.links.leetcode}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>LeetCode</span>
+                        </a>
+                      )}
+
+                      {!project.links.repo &&
+                        !project.links.demo &&
+                        !project.links.codeforces && (
+                          <span className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
+                            <Layers className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
+                            <span>Concept stage — repository not yet published</span>
+                          </span>
+                        )}
+                    </div>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
+
+          {/* Secondary Projects Archive */}
+          <div className="mt-16">
+            <div className="mb-6 flex items-center justify-between">
+              <h3 className="font-mono-tech text-xs tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                Additional Builds &amp; Experiments
+              </h3>
+              <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                lorem__ placeholders ready for review
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
+              {SECONDARY_PROJECTS.map((item) => (
+                <article
+                  key={item.id}
+                  className="flex flex-col justify-between bg-[var(--bg-card)] p-6 transition-colors hover:bg-[var(--bg-elevated)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono-tech text-[11px] text-[var(--accent-ink)]">
+                        {item.index}
+                      </span>
+                      <div className="flex gap-1.5">
+                        {item.technologies.map((t) => (
+                          <span
+                            key={t}
+                            className="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <h4 className="mt-3 font-display text-lg font-semibold text-[var(--text-primary)]">
+                      {item.title}
+                    </h4>
+
+                    <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4 font-mono-tech text-[11px]">
+                    {item.links.repo ? (
+                      <a
+                        href={item.links.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-ink)]"
+                      >
+                        <Github className="h-3 w-3" />
+                        <span>Code</span>
+                      </a>
+                    ) : null}
+
+                    {item.links.demo ? (
+                      <a
+                        href={item.links.demo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[var(--accent-ink)] hover:underline"
+                      >
+                        <span>{item.links.demoLabel || 'Live'}</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                      </a>
+                    ) : null}
+
+                    {!item.links.repo && !item.links.demo && (
+                      <span className="text-[var(--text-muted)]">Links pending</span>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

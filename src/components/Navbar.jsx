@@ -1,0 +1,142 @@
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
+import { PROFILE } from '../data/profile';
+import ThemeToggle from './ThemeToggle';
+
+export default function Navbar({ activeSection, theme, onToggleTheme }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleNavClick = (id) => {
+    setMobileOpen(false);
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg-primary)_86%,transparent)] backdrop-blur-md">
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
+        {/* Left Wordmark */}
+        <a
+          href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            handleNavClick('hero');
+          }}
+          className="group inline-flex items-center gap-2.5 font-display text-sm font-bold tracking-[0.14em] text-[var(--text-primary)] uppercase sm:text-base"
+        >
+          <span
+            aria-hidden="true"
+            className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] transition-transform duration-200 group-hover:scale-125"
+          />
+          <span>{PROFILE.wordmark}.</span>
+        </a>
+
+        {/* Desktop Nav */}
+        <div className="hidden items-center gap-7 md:flex">
+          <ul className="flex items-center gap-1" role="list">
+            {PROFILE.navLinks.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.id);
+                    }}
+                    aria-current={isActive ? 'location' : undefined}
+                    className={`relative px-3.5 py-2 font-mono-tech text-xs tracking-wider uppercase transition-colors ${
+                      isActive
+                        ? 'text-[var(--accent-ink)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-indicator"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                        className="absolute right-3.5 bottom-0.5 left-3.5 h-[2px] bg-[var(--accent)]"
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="h-5 w-px bg-[var(--border)]" aria-hidden="true" />
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        </div>
+
+        {/* Mobile Controls */}
+        <div className="flex items-center gap-2.5 md:hidden">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-menu"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex h-9 w-9 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Dropdown Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-nav-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg-secondary)] md:hidden"
+          >
+            <ul className="flex flex-col px-4 py-3" role="list">
+              {PROFILE.navLinks.map((item, idx) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(item.id);
+                      }}
+                      className={`flex items-center justify-between border-b border-[var(--border)] py-3 font-mono-tech text-xs tracking-wider uppercase last:border-b-0 ${
+                        isActive ? 'text-[var(--accent-ink)]' : 'text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span className="text-[11px] text-[var(--text-muted)]">
+                        0{idx + 1}
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
