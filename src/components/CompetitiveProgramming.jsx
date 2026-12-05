@@ -102,7 +102,7 @@ export default function CompetitiveProgramming() {
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-                Beyond the editor.
+                Tracking ratings, practice milestones, and algorithmic progress.
               </h2>
               <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
                 Problem-solving is a journey, not a destination.
