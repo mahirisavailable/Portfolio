@@ -190,9 +190,6 @@ export default function Projects() {
               <h3 className="font-mono-tech text-xs tracking-[0.16em] text-[var(--text-muted)] uppercase">
                 Additional Builds &amp; Experiments
               </h3>
-              <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
-                lorem__ placeholders ready for review
-              </span>
             </div>
 
             <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
