@@ -69,6 +69,7 @@ export const SECONDARY_PROJECTS = [
       'Personal portfolio showcasing software projects, live Codeforces and LeetCode progress, and GitHub contribution activity with dark/light theming.',
     technologies: ['React', 'Tailwind CSS', 'Vite'],
     links: {
+      repo: 'https://github.com/mahirisavailable/Portfolio',
       demo: 'https://portfolio-mahirisbusy.vercel.app/',
       demoLabel: 'Live Site',
     },
