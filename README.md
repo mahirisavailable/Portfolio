@@ -156,4 +156,4 @@ The following areas still contain intentional placeholder or concept content:
 
 **Mahir Ahmed**  
 BUET Computer Science student  
-[GitHub](https://github.com/mahirisavailable) · [LinkedIn](https://www.linkedin.com/) · [Email](mailto:mahirisbusy69@gmail.com)
+[GitHub](https://github.com/mahirisavailable) · [Email](mailto:mahirisbusy69@gmail.com)
