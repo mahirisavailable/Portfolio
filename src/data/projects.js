@@ -1,6 +1,6 @@
 import pacmanPreview from '../assets/pacman-preview.jpg';
 import inventoryPreview from '../assets/inventory-preview.jpg';
-import cpPreview from '../assets/cp-preview.jpg';
+import aniblogPreview from '../assets/aniblog-preview.jpg';
 
 export const FEATURED_PROJECTS = [
   {
@@ -40,37 +40,36 @@ export const FEATURED_PROJECTS = [
     accentStyle: 'dashboard',
   },
   {
-    id: 'competitive-programming',
+    id: 'aniblog',
     index: '03',
-    title: 'Competitive Programming',
-    category: 'Algorithms & Problem Solving · Ongoing',
+    title: 'AniBlog',
+    category: 'Web Development · Static Multi-Page Blog',
     description:
-      'An ongoing journey of solving algorithmic problems, exploring data structures, and improving problem-solving skills through competitive programming platforms.',
-    technologies: ['C++', 'Algorithms', 'Data Structures'],
-    image: cpPreview,
+      'An anime-focused character study blog built with vanilla web technologies, featuring live title/tag search, tag filtering, and dedicated themed article pages for each character study.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    image: aniblogPreview,
     imageAlt:
-      'Dummy algorithmic visualization showing a dark code editor window paired with a planar shortest-path graph in lime green',
-    isDummyImage: true,
-    note: 'lorem__ add curated problem-set notes or GitHub archive link if desired.',
+      'Screenshot of AniBlog showing the dark-themed header, search input, tag filter dropdown, and character study article cards',
+    isDummyImage: false,
     links: {
-      codeforces: 'https://codeforces.com/profile/mahirisbusy',
-      leetcode: 'https://leetcode.com/u/mahirisbusy/',
+      repo: 'https://github.com/mahirisavailable/AniBlog',
+      demo: 'https://mahirisavailable.github.io/AniBlog/',
+      demoLabel: 'Live Site',
     },
-    accentStyle: 'algorithmic',
+    accentStyle: 'editorial',
   },
 ];
 
 export const SECONDARY_PROJECTS = [
   {
-    id: 'aniblog',
+    id: 'developer-portfolio',
     index: '04',
-    title: 'AniBlog',
+    title: 'Developer Portfolio',
     description:
-      'lorem__ short summary of AniBlog — layout, purpose, and key takeaways to be updated.',
-    technologies: ['Web'],
+      'Personal portfolio showcasing software projects, live Codeforces and LeetCode progress, and GitHub contribution activity with dark/light theming.',
+    technologies: ['React', 'Tailwind CSS', 'Vite'],
     links: {
-      repo: 'https://github.com/mahirisavailable/AniBlog',
-      demo: 'https://mahirisavailable.github.io/AniBlog/',
+      demo: 'https://portfolio-mahirisbusy.vercel.app/',
       demoLabel: 'Live Site',
     },
   },
