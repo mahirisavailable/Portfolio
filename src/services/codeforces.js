@@ -15,10 +15,13 @@ async function fetchJsonWithTimeout(url, timeoutMs = 8000) {
 }
 
 export async function fetchCodeforcesStats(handle) {
-  const [infoData, statusData] = await Promise.all([
+  const [infoData, statusData, ratingData] = await Promise.all([
     fetchJsonWithTimeout(`${CF_BASE}/user.info?handles=${encodeURIComponent(handle)}`),
     fetchJsonWithTimeout(
       `${CF_BASE}/user.status?handle=${encodeURIComponent(handle)}&from=1&count=2000`
+    ).catch(() => null),
+    fetchJsonWithTimeout(
+      `${CF_BASE}/user.rating?handle=${encodeURIComponent(handle)}`
     ).catch(() => null),
   ]);
 
@@ -40,6 +43,21 @@ export async function fetchCodeforcesStats(handle) {
     solvedCount = solvedSet.size;
   }
 
+  let ratingHistory = [];
+  if (ratingData?.status === 'OK' && Array.isArray(ratingData.result)) {
+    ratingHistory = ratingData.result.map((entry) => ({
+      contestId: entry.contestId,
+      contestName: entry.contestName || `Contest #${entry.contestId}`,
+      rank: typeof entry.rank === 'number' ? entry.rank : null,
+      oldRating: typeof entry.oldRating === 'number' ? entry.oldRating : null,
+      newRating: entry.newRating,
+      timestamp: entry.ratingUpdateTimeSeconds,
+      date: entry.ratingUpdateTimeSeconds
+        ? new Date(entry.ratingUpdateTimeSeconds * 1000).toISOString().slice(0, 10)
+        : '',
+    }));
+  }
+
   return {
     handle: user.handle || handle,
     rating: typeof user.rating === 'number' ? user.rating : null,
@@ -47,6 +65,7 @@ export async function fetchCodeforcesStats(handle) {
     rank: user.rank || null,
     maxRank: user.maxRank || null,
     solvedCount,
+    ratingHistory,
   };
 }
 

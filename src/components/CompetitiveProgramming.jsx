@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { AlertCircle, ArrowUpRight, RefreshCw, Terminal } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { fetchCodeforcesStats, fetchLeetCodeStats } from '../services/codeforces';
+import RatingProgressChart from './RatingProgressChart';
 
 function StatCell({ label, value }) {
   return (
@@ -304,6 +305,13 @@ export default function CompetitiveProgramming() {
               </div>
             </article>
           </div>
+
+          <RatingProgressChart
+            history={cfState.data?.ratingHistory}
+            loading={cfState.loading}
+            error={cfState.error}
+            handle={PROFILE.handles.codeforces}
+          />
         </motion.div>
       </div>
     </section>
