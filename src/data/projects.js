@@ -9,7 +9,7 @@ export const FEATURED_PROJECTS = [
     title: 'PacMan: Remix',
     category: 'Game Development · University Project',
     description:
-      'A C-based implementation of the classic Pac-Man game, developed as a university project. Focuses on game logic, input handling, ghost behavior, and fundamental game development concepts.',
+      'A C-based implementation of the classic Pac-Man game, developed as a university project focusing on game logic, input handling, ghost behavior, and fundamental game development concepts',
     technologies: ['C', 'Raylib'],
     image: pacmanPreview,
     imageAlt:
@@ -28,7 +28,7 @@ export const FEATURED_PROJECTS = [
     title: 'Inventory Management System',
     category: 'Hackathon Concept · Retail Analytics',
     description:
-      'A software concept designed to help small retailers make better inventory decisions by analyzing sales patterns, monitoring stock levels, and reducing overstocking and stockouts.',
+      'A software concept designed to help small retailers make better inventory decisions by analyzing sales patterns, monitoring stock levels, and reducing overstocking and stockouts',
     technologies: [],
     placeholderTags: ['Concept / Architecture', 'lorem__ stack-tbd'],
     image: inventoryPreview,
@@ -45,7 +45,7 @@ export const FEATURED_PROJECTS = [
     title: 'AniBlog',
     category: 'Web Development · Static Multi-Page Blog',
     description:
-      'An anime-focused character study blog built with vanilla web technologies, featuring live title/tag search, tag filtering, and dedicated themed article pages for each character study.',
+      'An anime-focused character study blog built with vanilla web technologies, featuring live title/tag search, tag filtering, and dedicated themed article pages for each character study',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     image: aniblogPreview,
     imageAlt:
@@ -66,7 +66,7 @@ export const SECONDARY_PROJECTS = [
     index: '04',
     title: 'Developer Portfolio',
     description:
-      'Personal portfolio showcasing software projects, live Codeforces and LeetCode progress, and GitHub contribution activity with dark/light theming.',
+      'Personal portfolio showcasing technical skills and software projects, live Codeforces and LeetCode progress, and GitHub contribution activity with dark/light theming',
     technologies: ['React', 'Tailwind CSS', 'Vite'],
     links: {
       repo: 'https://github.com/mahirisavailable/Portfolio',
@@ -79,8 +79,8 @@ export const SECONDARY_PROJECTS = [
     index: '05',
     title: 'Bookmark',
     description:
-      'lorem__ short summary of Bookmark — core functionality and architecture notes to be updated.',
-    technologies: ['Web'],
+      'Personal bookmark dashboard featuring a curated collection of frequently used websites, tools, resources, and repositories, organized category-wise for easier navigation and improved productivity',
+    technologies: ['HTML', 'CSS'],
     links: {
       repo: 'https://github.com/mahirisavailable/Bookmark',
       demo: 'https://mahirisavailable.github.io/Bookmark/',
@@ -90,9 +90,9 @@ export const SECONDARY_PROJECTS = [
   {
     id: 'jumping-monster',
     index: '06',
-    title: 'JumpingMonster',
+    title: 'Jumping Monster',
     description:
-      'lorem__ game mechanics, engine details, and repository links to be added after review.',
+      'lorem__ game mechanics, engine details, and repository links to be added after review',
     technologies: ['Game Dev'],
     links: {},
   },
@@ -101,7 +101,7 @@ export const SECONDARY_PROJECTS = [
     index: '07',
     title: 'cp_pulse',
     description:
-      'lorem__ tool overview, competitive programming workflow, and repository links to be added after review.',
+      'lorem__ tool overview, competitive programming workflow, and repository links to be added after review',
     technologies: ['Tooling'],
     links: {},
   },
