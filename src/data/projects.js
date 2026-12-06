@@ -1,6 +1,6 @@
 import pacmanPreview from '../assets/pacman-preview.jpg';
 import inventoryPreview from '../assets/inventory-preview.jpg';
-import aniblogPreview from '../assets/aniblog-preview.jpg';
+import aniblogPreview from '../assets/aniblog-preview.png';
 
 export const FEATURED_PROJECTS = [
   {
