@@ -18,6 +18,19 @@ function StatCell({ label, value }) {
   );
 }
 
+function StatCell2({ label, value }) {
+  return (
+    <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
+      <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
+        {label}
+      </dt>
+      <dd className="mt-1 font-display text-2xl font-bold text-[var(--accent-ink)]">
+        {value ?? '—'}
+      </dd>
+    </div>
+  );
+}
+
 function PanelSkeleton() {
   return (
     <div className="grid grid-cols-2 gap-3" aria-busy="true" aria-label="Loading statistics">
@@ -186,7 +199,7 @@ export default function CompetitiveProgramming() {
                         label="Current Rating"
                         value={cfState.data.rating ?? 'Unrated'}
                       />
-                      <StatCell
+                      <StatCell02
                         label="Max Rating"
                         value={cfState.data.maxRating ?? 'Unrated'}
                       />
@@ -194,16 +207,16 @@ export default function CompetitiveProgramming() {
                         label="Current Rank"
                         value={cfState.data.rank ?? 'Unrated'}
                       />
-                      <StatCell
+                      <StatCell02
                         label="Max Rank"
                         value={cfState.data.maxRank ?? 'Unrated'}
                       />
                       {typeof cfState.data.solvedCount === 'number' && (
                         <div className="col-span-2 border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
                           <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
-                            Solved Problems (recent submissions)
+                            Solved Problems
                           </dt>
-                          <dd className="mt-1 font-display text-2xl font-bold text-[var(--accent-ink)]">
+                          <dd className="mt-1.5 font-display text-xl font-bold tracking-tight text-[var(--text-primary)] capitalize sm:text-2xl">
                             {cfState.data.solvedCount}
                           </dd>
                         </div>
