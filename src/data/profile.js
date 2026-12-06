@@ -100,16 +100,6 @@ export const PROFILE = {
       url: 'https://github.com/mahirisavailable',
     },
     {
-      name: 'Codeforces',
-      handle: 'mahirisbusy',
-      url: 'https://codeforces.com/profile/mahirisbusy',
-    },
-    {
-      name: 'LeetCode',
-      handle: 'mahirisbusy',
-      url: 'https://leetcode.com/u/mahirisbusy/',
-    },
-    {
       name: 'Instagram',
       handle: '@mahirisbusy',
       url: 'https://www.instagram.com/mahirisbusy/',
@@ -119,6 +109,16 @@ export const PROFILE = {
       handle: 'maaahirrrr',
       url: 'https://www.facebook.com/maaahirrrr/',
     },
+    {
+      name: 'Codeforces',
+      handle: 'mahirisbusy',
+      url: 'https://codeforces.com/profile/mahirisbusy',
+    },
+    {
+      name: 'LeetCode',
+      handle: 'mahirisbusy',
+      url: 'https://leetcode.com/u/mahirisbusy/',
+    }
   ],
   navLinks: [
     { id: 'about', label: 'About' },
