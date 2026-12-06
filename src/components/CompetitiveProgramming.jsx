@@ -24,7 +24,7 @@ function StatCell2({ label, value }) {
       <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
         {label}
       </dt>
-      <dd className="mt-1 font-display text-2xl font-bold text-[var(--accent-ink)]">
+      <dd className="mt-1 font-display text-2xl font-bold text-[var(--accent-ink)] capitalize sm:text-2xl">
         {value ?? '—'}
       </dd>
     </div>
@@ -267,7 +267,10 @@ export default function CompetitiveProgramming() {
 
                   {!lcState.loading && lcState.data ? (
                     <dl className="grid grid-cols-2 gap-3">
-                      <StatCell label="Total Solved" value={lcState.data.totalSolved} />
+                      <StatCell2
+                        label="Total Solved"
+                        value={lcState.data.totalSolved}
+                      />
                       <StatCell
                         label="Easy"
                         value={lcState.data.easySolved}
