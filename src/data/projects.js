@@ -13,9 +13,8 @@ export const FEATURED_PROJECTS = [
     technologies: ['C', 'Raylib'],
     image: pacmanPreview,
     imageAlt:
-      'Dummy retro arcade preview for PacMan: Remix showing a dark maze with lime-green walls and score HUD',
-    isDummyImage: true,
-    note: 'lorem__ replace with actual game capture before deployment.',
+      'Collage of PacMan: Remix screenshots showing classic maze gameplay, title menu with Wormhole and Tom & Jerry theme options, Tom & Jerry gameplay, and the Game Over high score screen',
+    isDummyImage: false,
     links: {
       repo: 'https://github.com/mahirisavailable/PacMan',
       demo: 'https://mahirisbusy.itch.io/pacman-remix',
