@@ -22,28 +22,6 @@ export default function Footer() {
 
         <div className="flex flex-wrap items-center gap-2.5">
           <a
-            href="https://github.com/mahirisavailable"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Mahir Ahmed on GitHub"
-            className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
-          >
-            <Github className="h-3.5 w-3.5" />
-            <span>GitHub</span>
-          </a>
-
-          <a
-            href="https://codeforces.com/profile/mahirisbusy"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Mahir Ahmed on Codeforces"
-            className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
-          >
-            <Code2 className="h-3.5 w-3.5" />
-            <span>Codeforces</span>
-          </a>
-
-          <a
             href="#hero"
             onClick={scrollToTop}
             className="group inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
