@@ -199,7 +199,7 @@ export default function CompetitiveProgramming() {
                         label="Current Rating"
                         value={cfState.data.rating ?? 'Unrated'}
                       />
-                      <StatCell02
+                      <StatCell2
                         label="Max Rating"
                         value={cfState.data.maxRating ?? 'Unrated'}
                       />
@@ -207,7 +207,7 @@ export default function CompetitiveProgramming() {
                         label="Current Rank"
                         value={cfState.data.rank ?? 'Unrated'}
                       />
-                      <StatCell02
+                      <StatCell2
                         label="Max Rank"
                         value={cfState.data.maxRank ?? 'Unrated'}
                       />
