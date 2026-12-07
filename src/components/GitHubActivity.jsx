@@ -89,7 +89,7 @@ export default function GitHubActivity() {
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-                Consistency matters.
+                Consistency matters
               </h2>
               <p className="mt-3 text-sm text-[var(--text-secondary)] sm:text-base">
                 Public commit and contribution history for{' '}

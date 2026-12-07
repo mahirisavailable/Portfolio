@@ -116,15 +116,12 @@ export default function CompetitiveProgramming() {
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-                Tracking ratings, practice milestones, and algorithmic progress.
+                Beyond the editor
               </h2>
               <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
-                Problem-solving is a journey, not a destination.
+                Tracking ratings, practice milestones, and algorithmic progress
               </p>
             </div>
-            <span className="font-mono-tech text-xs text-[var(--text-muted)]">
-              Live public API telemetry · No fabricated metrics
-            </span>
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">

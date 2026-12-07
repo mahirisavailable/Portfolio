@@ -1,11 +1,14 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { PROFILE } from '../data/profile';
+import { motion, useReducedMotion } from "framer-motion";
+import { PROFILE } from "../data/profile";
 
 export default function About() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="about" className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-20 sm:py-28">
+    <section
+      id="about"
+      className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
@@ -18,8 +21,8 @@ export default function About() {
             <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-            {PROFILE.aboutHeading}
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            A little about me
           </h2>
 
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
@@ -31,13 +34,6 @@ export default function About() {
               <p className="text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
                 {PROFILE.aboutNarrative}
               </p>
-
-              <div className="border-l-2 border-[var(--accent)] bg-[var(--bg-card)] px-5 py-4">
-                <p className="font-mono-tech text-xs leading-relaxed text-[var(--text-secondary)]">
-                  // Note: Focus on fundamentals first — understanding memory, complexity,
-                  and clean abstractions before chasing hype.
-                </p>
-              </div>
             </div>
 
             {/* Right Column: Compact Facts Table */}

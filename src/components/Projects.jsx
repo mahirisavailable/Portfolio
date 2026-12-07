@@ -1,6 +1,12 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Code2, ExternalLink, Github, Layers } from 'lucide-react';
-import { FEATURED_PROJECTS, SECONDARY_PROJECTS } from '../data/projects';
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Code2,
+  ExternalLink,
+  Github,
+  Layers,
+} from "lucide-react";
+import { FEATURED_PROJECTS, SECONDARY_PROJECTS } from "../data/projects";
 
 export default function Projects() {
   const prefersReducedMotion = useReducedMotion();
@@ -22,13 +28,16 @@ export default function Projects() {
             <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-              Selected projects.
-            </h2>
-            <p className="max-w-md text-sm text-[var(--text-secondary)]">
-              Practical implementations across game logic, software concepts, and algorithmic problem-solving.
-            </p>
+          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
+                Selected projects
+              </h2>
+              <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
+                Practical implementations across game logic, software concepts,
+                and algorithmic problem-solving
+              </p>
+            </div>
           </div>
 
           {/* Alternating Editorial Project Cards */}
@@ -47,7 +56,7 @@ export default function Projects() {
                   {/* Visual Preview */}
                   <div
                     className={`relative aspect-video overflow-hidden bg-[var(--bg-secondary)] lg:aspect-auto lg:min-h-[340px] lg:col-span-7 ${
-                      reverse ? 'lg:order-2 lg:border-l' : 'lg:border-r'
+                      reverse ? "lg:order-2 lg:border-l" : "lg:border-r"
                     } border-b border-[var(--border)] lg:border-b-0`}
                   >
                     <img
@@ -76,7 +85,7 @@ export default function Projects() {
                   {/* Content Panel */}
                   <div
                     className={`flex flex-col justify-between p-6 sm:p-8 lg:col-span-5 lg:p-10 ${
-                      reverse ? 'lg:order-1' : ''
+                      reverse ? "lg:order-1" : ""
                     }`}
                   >
                     <div>
@@ -140,7 +149,7 @@ export default function Projects() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
                         >
-                          <span>{project.links.demoLabel || 'Live Demo'}</span>
+                          <span>{project.links.demoLabel || "Live Demo"}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
                       )}
@@ -174,7 +183,9 @@ export default function Projects() {
                         !project.links.codeforces && (
                           <span className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
                             <Layers className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
-                            <span>Concept stage — repository not yet published</span>
+                            <span>
+                              Concept stage — repository not yet published
+                            </span>
                           </span>
                         )}
                     </div>
@@ -244,13 +255,15 @@ export default function Projects() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-[var(--accent-ink)] hover:underline"
                       >
-                        <span>{item.links.demoLabel || 'Live'}</span>
+                        <span>{item.links.demoLabel || "Live"}</span>
                         <ArrowUpRight className="h-3 w-3" />
                       </a>
                     ) : null}
 
                     {!item.links.repo && !item.links.demo && (
-                      <span className="text-[var(--text-muted)]">Links pending</span>
+                      <span className="text-[var(--text-muted)]">
+                        Links pending
+                      </span>
                     )}
                   </div>
                 </article>

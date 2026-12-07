@@ -1,19 +1,22 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { Binary, Cpu, Gamepad2, Terminal } from 'lucide-react';
-import { PROFILE } from '../data/profile';
+import { motion, useReducedMotion } from "framer-motion";
+import { Binary, Cpu, Gamepad2, Terminal } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
 const ICONS = {
-  '01': Terminal,
-  '02': Binary,
-  '03': Gamepad2,
-  '04': Cpu,
+  "01": Terminal,
+  "02": Binary,
+  "03": Gamepad2,
+  "04": Cpu,
 };
 
 export default function Expertise() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="expertise" className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28">
+    <section
+      id="expertise"
+      className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
@@ -26,14 +29,9 @@ export default function Expertise() {
             <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Where I spend my time.
-            </h2>
-            <p className="max-w-md text-sm text-[var(--text-secondary)]">
-              Problem-solving, systems thinking, and learning through deliberate implementation.
-            </p>
-          </div>
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+            Where I spend my time
+          </h2>
 
           {/* 2x2 Hairline Editorial Grid */}
           <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">

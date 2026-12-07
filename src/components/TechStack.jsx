@@ -1,11 +1,14 @@
-import { motion, useReducedMotion } from 'framer-motion';
-import { PROFILE } from '../data/profile';
+import { motion, useReducedMotion } from "framer-motion";
+import { PROFILE } from "../data/profile";
 
 export default function TechStack() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="stack" className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-20 sm:py-24">
+    <section
+      id="stack"
+      className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-20 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
@@ -19,7 +22,7 @@ export default function TechStack() {
           </div>
 
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-            Tools I work with.
+            Tools I work with
           </h2>
 
           <div className="mt-10 divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--bg-card)]">
