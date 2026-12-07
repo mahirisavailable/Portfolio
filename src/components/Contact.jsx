@@ -42,8 +42,7 @@ export default function Contact() {
               </h2>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-                I&apos;m always interested in discussing algorithms, programming, game
-                development, and interesting ideas. Feel free to reach out.
+                I'm always interested in discussing algorithms, programming, project development, and interesting ideas. Feel free to reach out.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-3.5">

@@ -68,7 +68,7 @@ export const PROFILE = {
     {
       category: 'Languages',
       code: 'LANG_01',
-      items: ['C', 'C++', 'Python', 'JavaScript', 'HTML', 'CSS'],
+      items: ['C', 'C++', 'Python', 'HTML', 'CSS', 'JavaScript'],
     },
     {
       category: 'Libraries',
@@ -76,8 +76,13 @@ export const PROFILE = {
       items: ['Raylib'],
     },
     {
+      category: 'Technologies',
+      code: 'TECH_03',
+      items: ['VSCode', 'Unity', 'Antigravity'],
+    },
+    {
       category: 'Focus Areas',
-      code: 'AREA_03',
+      code: 'AREA_04',
       items: [
         'Data Structures',
         'Algorithms',
@@ -91,6 +96,7 @@ export const PROFILE = {
     github: 'mahirisavailable',
     codeforces: 'mahirisbusy',
     leetcode: 'mahirisbusy',
+    codechef: 'mahirisbusy',
   },
   email: 'mahirisbusy69@gmail.com',
   socials: [
