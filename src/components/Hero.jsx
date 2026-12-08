@@ -56,7 +56,7 @@ export default function Hero() {
       {/* Main Content */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-16 pb-12 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
-          {/* Eyebrow Label + Learning Status */}
+          {/* Eyebrow Label */}
           <motion.div
             {...fadeUp(0.05)}
             className="mb-8 flex flex-wrap items-center gap-3 sm:gap-4"
@@ -64,11 +64,6 @@ export default function Hero() {
             <span className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-[11px] font-medium tracking-[0.16em] text-[var(--accent-ink)] uppercase">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
               {PROFILE.heroLabel}
-            </span>
-
-            <span className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
-              <span className="hidden h-px w-5 bg-[var(--border-strong)] sm:inline-block" />
-              {PROFILE.learningStatus}
             </span>
           </motion.div>
 

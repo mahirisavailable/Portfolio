@@ -12,6 +12,31 @@ const LEVEL_COLORS = [
   'var(--heatmap-4)',
 ];
 
+const MONTH_NAMES = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
+function getWeekMonthLabels(weeks) {
+  const labels = new Array(weeks.length).fill('');
+  let lastMonth = -1;
+  let lastLabeledIdx = -4;
+
+  for (let i = 0; i < weeks.length; i++) {
+    const firstDay = weeks[i].find(Boolean);
+    if (!firstDay) continue;
+    const month = Number(firstDay.date.slice(5, 7)) - 1;
+    if (month !== lastMonth) {
+      if (i - lastLabeledIdx >= 3) {
+        labels[i] = MONTH_NAMES[month] || '';
+        lastLabeledIdx = i;
+      }
+      lastMonth = month;
+    }
+  }
+  return labels;
+}
+
 function groupIntoWeeks(contributions) {
   if (!contributions || contributions.length === 0) return [];
   const weeks = [];
@@ -68,6 +93,8 @@ export default function GitHubActivity() {
     () => groupIntoWeeks(state.data?.contributions),
     [state.data?.contributions]
   );
+
+  const monthLabels = useMemo(() => getWeekMonthLabels(weeks), [weeks]);
 
   return (
     <section
@@ -206,6 +233,21 @@ export default function GitHubActivity() {
             {!state.loading && state.data && weeks.length > 0 && (
               <>
                 <div className="overflow-x-auto pb-2">
+                  {/* Month Labels */}
+                  <div
+                    aria-hidden="true"
+                    className="mb-2 inline-flex min-w-full justify-between gap-[3px]"
+                  >
+                    {monthLabels.map((label, idx) => (
+                      <span
+                        key={idx}
+                        className="w-3 overflow-visible font-mono-tech text-[10px] leading-none whitespace-nowrap text-[var(--text-muted)]"
+                      >
+                        {label}
+                      </span>
+                    ))}
+                  </div>
+
                   <div
                     role="img"
                     aria-label={`GitHub contribution heatmap for ${PROFILE.handles.github} showing ${state.data.totalLastYear} contributions over the last year`}

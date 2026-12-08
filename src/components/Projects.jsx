@@ -1,15 +1,20 @@
-import { motion, useReducedMotion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Code2,
-  ExternalLink,
-  Github,
-  Layers,
-} from "lucide-react";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Github, Layers, Maximize2, X } from "lucide-react";
 import { FEATURED_PROJECTS, SECONDARY_PROJECTS } from "../data/projects";
 
 export default function Projects() {
   const prefersReducedMotion = useReducedMotion();
+  const [previewProject, setPreviewProject] = useState(null);
+
+  useEffect(() => {
+    if (!previewProject) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setPreviewProject(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [previewProject]);
 
   return (
     <section
@@ -54,8 +59,12 @@ export default function Projects() {
                   className="group grid grid-cols-1 overflow-hidden border border-[var(--border)] bg-[var(--bg-card)] transition-colors duration-200 hover:border-[var(--border-strong)] lg:grid-cols-12"
                 >
                   {/* Visual Preview */}
-                  <div
-                    className={`relative aspect-video overflow-hidden bg-[var(--bg-secondary)] lg:aspect-auto lg:min-h-[340px] lg:col-span-7 ${
+                  <button
+                    type="button"
+                    onClick={() => setPreviewProject(project)}
+                    data-cursor="interactive"
+                    aria-label={`Inspect ${project.title} preview image`}
+                    className={`group/img relative aspect-video w-full overflow-hidden bg-[var(--bg-secondary)] text-left lg:aspect-auto lg:min-h-[340px] lg:col-span-7 ${
                       reverse ? "lg:order-2 lg:border-l" : "lg:border-r"
                     } border-b border-[var(--border)] lg:border-b-0`}
                   >
@@ -64,7 +73,7 @@ export default function Projects() {
                       alt={project.imageAlt}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
                     />
                     <div
                       aria-hidden="true"
@@ -80,7 +89,11 @@ export default function Projects() {
                         </span>
                       )}
                     </div>
-                  </div>
+                    <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 border border-white/15 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] tracking-wider text-[#F0F2EB] uppercase opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover/img:opacity-100">
+                      <Maximize2 className="h-3 w-3 text-[#B7F34A]" />
+                      <span>Expand</span>
+                    </span>
+                  </button>
 
                   {/* Content Panel */}
                   <div
@@ -154,33 +167,7 @@ export default function Projects() {
                         </a>
                       )}
 
-                      {project.links.codeforces && (
-                        <a
-                          href={project.links.codeforces}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
-                        >
-                          <Code2 className="h-3.5 w-3.5" />
-                          <span>Codeforces</span>
-                        </a>
-                      )}
-
-                      {project.links.leetcode && (
-                        <a
-                          href={project.links.leetcode}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                          <span>LeetCode</span>
-                        </a>
-                      )}
-
-                      {!project.links.repo &&
-                        !project.links.demo &&
-                        !project.links.codeforces && (
+                      {!project.links.repo && !project.links.demo && (
                           <span className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
                             <Layers className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
                             <span>
@@ -272,6 +259,57 @@ export default function Projects() {
           </div>
         </motion.div>
       </div>
+      {/* Preview Lightbox Modal */}
+      <AnimatePresence>
+        {previewProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16 }}
+            onClick={() => setPreviewProject(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${previewProject.title} preview`}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-6"
+          >
+            <motion.div
+              initial={prefersReducedMotion ? false : { scale: 0.96, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={prefersReducedMotion ? false : { scale: 0.96, opacity: 0 }}
+              transition={{ duration: 0.16 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-5xl border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-2xl"
+            >
+              <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3 sm:px-6">
+                <div>
+                  <span className="font-mono-tech text-[10px] tracking-widest text-[var(--accent-ink)] uppercase">
+                    Project {previewProject.index} · {previewProject.category}
+                  </span>
+                  <h3 className="mt-0.5 font-display text-base font-bold text-[var(--text-primary)] sm:text-lg">
+                    {previewProject.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewProject(null)}
+                  aria-label="Close preview"
+                  className="inline-flex h-8 w-8 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--text-primary)]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="bg-black p-2 sm:p-4">
+                <img
+                  src={previewProject.image}
+                  alt={previewProject.imageAlt}
+                  className="max-h-[75vh] w-full object-contain"
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

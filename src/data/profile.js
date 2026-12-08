@@ -10,7 +10,6 @@ export const PROFILE = {
   heroHeadlineLine2: "Solving problems.",
   heroIntro:
     "I'm Mahir, a programmer interested in algorithms, systems, and building things that solve problems.",
-  learningStatus: "Currently exploring algorithms, systems & low-level C/C++",
   aboutIntro:
     "I'm a Computer Science student and a passionate programmer with a deep love for problem-solving and competitive programming. I enjoy building projects and games to learn systems and algorithms, and I continuously focus on improving my skills in data structures, algorithms, and low-level programming.",
   aboutNarrative:
