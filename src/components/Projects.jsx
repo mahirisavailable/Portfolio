@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Github, Layers, Maximize2, X } from "lucide-react";
 import { FEATURED_PROJECTS, SECONDARY_PROJECTS } from "../data/projects";
-import SectionHeader from "./SectionHeader";
 
 export default function Projects() {
   const prefersReducedMotion = useReducedMotion();
@@ -29,7 +28,10 @@ export default function Projects() {
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5 }}
         >
-          <SectionHeader label="Featured Work" />
+          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
+            <span>/* FEATURED WORK */</span>
+            <span className="h-px flex-1 bg-[var(--border)]" />
+          </div>
 
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -166,13 +168,13 @@ export default function Projects() {
                       )}
 
                       {!project.links.repo && !project.links.demo && (
-                          <span className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
-                            <Layers className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
-                            <span>
-                              Concept stage — repository not yet published
-                            </span>
+                        <span className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
+                          <Layers className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
+                          <span>
+                            Concept stage — repository not yet published
                           </span>
-                        )}
+                        </span>
+                      )}
                     </div>
                   </div>
                 </motion.article>
@@ -272,7 +274,9 @@ export default function Projects() {
             className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-6"
           >
             <motion.div
-              initial={prefersReducedMotion ? false : { scale: 0.96, opacity: 0 }}
+              initial={
+                prefersReducedMotion ? false : { scale: 0.96, opacity: 0 }
+              }
               animate={{ scale: 1, opacity: 1 }}
               exit={prefersReducedMotion ? false : { scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.16 }}

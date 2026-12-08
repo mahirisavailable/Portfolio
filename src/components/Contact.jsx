@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
-import { PROFILE } from '../data/profile';
-import SectionHeader from './SectionHeader';
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
 export default function Contact() {
   const prefersReducedMotion = useReducedMotion();
@@ -31,7 +30,10 @@ export default function Contact() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
         >
-          <SectionHeader label="Contact" />
+          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
+            <span>/* CONTACT */</span>
+            <span className="h-px flex-1 bg-[var(--border)]" />
+          </div>
 
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
@@ -40,7 +42,9 @@ export default function Contact() {
               </h2>
 
               <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-                I'm always interested in discussing algorithms, programming, project development, and interesting ideas. Feel free to reach out.
+                I'm always interested in discussing algorithms, programming,
+                project development, and interesting ideas. Feel free to reach
+                out.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-3.5">

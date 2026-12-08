@@ -1,25 +1,34 @@
-import { useEffect, useMemo, useState, useCallback } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { AlertCircle, ArrowUpRight, Github, RefreshCw } from 'lucide-react';
-import { PROFILE } from '../data/profile';
-import { fetchGitHubActivity } from '../services/codeforces';
-import SectionHeader from './SectionHeader';
+import { useEffect, useMemo, useState, useCallback } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { AlertCircle, ArrowUpRight, Github, RefreshCw } from "lucide-react";
+import { PROFILE } from "../data/profile";
+import { fetchGitHubActivity } from "../services/codeforces";
 
 const LEVEL_COLORS = [
-  'var(--heatmap-0)',
-  'var(--heatmap-1)',
-  'var(--heatmap-2)',
-  'var(--heatmap-3)',
-  'var(--heatmap-4)',
+  "var(--heatmap-0)",
+  "var(--heatmap-1)",
+  "var(--heatmap-2)",
+  "var(--heatmap-3)",
+  "var(--heatmap-4)",
 ];
 
 const MONTH_NAMES = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
 ];
 
 function getWeekMonthLabels(weeks) {
-  const labels = new Array(weeks.length).fill('');
+  const labels = new Array(weeks.length).fill("");
   let lastMonth = -1;
   let lastLabeledIdx = -4;
 
@@ -29,7 +38,7 @@ function getWeekMonthLabels(weeks) {
     const month = Number(firstDay.date.slice(5, 7)) - 1;
     if (month !== lastMonth) {
       if (i - lastLabeledIdx >= 3) {
-        labels[i] = MONTH_NAMES[month] || '';
+        labels[i] = MONTH_NAMES[month] || "";
         lastLabeledIdx = i;
       }
       lastMonth = month;
@@ -43,7 +52,7 @@ function groupIntoWeeks(contributions) {
   const weeks = [];
   let currentWeek = [];
 
-  const firstDate = new Date(contributions[0].date + 'T00:00:00');
+  const firstDate = new Date(contributions[0].date + "T00:00:00");
   const startDay = firstDate.getDay();
   for (let i = 0; i < startDay; i++) {
     currentWeek.push(null);
@@ -69,7 +78,11 @@ function groupIntoWeeks(contributions) {
 
 export default function GitHubActivity() {
   const prefersReducedMotion = useReducedMotion();
-  const [state, setState] = useState({ loading: true, data: null, error: null });
+  const [state, setState] = useState({
+    loading: true,
+    data: null,
+    error: null,
+  });
   const [hoveredDay, setHoveredDay] = useState(null);
 
   const loadGitHub = useCallback(async () => {
@@ -81,7 +94,7 @@ export default function GitHubActivity() {
       setState({
         loading: false,
         data: null,
-        error: err?.message || 'Unable to load GitHub contribution data',
+        error: err?.message || "Unable to load GitHub contribution data",
       });
     }
   }, []);
@@ -92,7 +105,7 @@ export default function GitHubActivity() {
 
   const weeks = useMemo(
     () => groupIntoWeeks(state.data?.contributions),
-    [state.data?.contributions]
+    [state.data?.contributions],
   );
 
   const monthLabels = useMemo(() => getWeekMonthLabels(weeks), [weeks]);
@@ -109,7 +122,10 @@ export default function GitHubActivity() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
         >
-          <SectionHeader label="GitHub Activity" />
+          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
+            <span>/* GITHUB ACTIVITY */</span>
+            <span className="h-px flex-1 bg-[var(--border)]" />
+          </div>
 
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -117,7 +133,7 @@ export default function GitHubActivity() {
                 Consistency matters
               </h2>
               <p className="mt-3 text-sm text-[var(--text-secondary)] sm:text-base">
-                Public commit and contribution history for{' '}
+                Public commit and contribution history for{" "}
                 <span className="font-mono-tech text-[var(--text-primary)]">
                   @{PROFILE.handles.github}
                 </span>
@@ -146,10 +162,10 @@ export default function GitHubActivity() {
                     <span className="text-[var(--text-primary)]">
                       <strong className="font-semibold text-[var(--accent-ink)]">
                         {state.data.totalLastYear}
-                      </strong>{' '}
+                      </strong>{" "}
                       contributions in the last year
                     </span>
-                    {typeof state.data.publicRepos === 'number' && (
+                    {typeof state.data.publicRepos === "number" && (
                       <span className="text-[var(--text-secondary)]">
                         {state.data.publicRepos} public repositories
                       </span>
@@ -165,9 +181,11 @@ export default function GitHubActivity() {
               <div className="font-mono-tech text-[11px] text-[var(--text-secondary)]">
                 {hoveredDay ? (
                   <span>
-                    <strong className="text-[var(--accent-ink)]">{hoveredDay.count}</strong>{' '}
-                    {hoveredDay.count === 1 ? 'contribution' : 'contributions'} on{' '}
-                    {hoveredDay.date}
+                    <strong className="text-[var(--accent-ink)]">
+                      {hoveredDay.count}
+                    </strong>{" "}
+                    {hoveredDay.count === 1 ? "contribution" : "contributions"}{" "}
+                    on {hoveredDay.date}
                   </span>
                 ) : (
                   <span>Hover a cell to inspect date</span>
@@ -199,7 +217,8 @@ export default function GitHubActivity() {
                         Live contribution graph is temporarily unavailable
                       </p>
                       <p className="mt-1 font-mono-tech text-xs text-[var(--text-muted)]">
-                        {state.error} — visit GitHub directly to view full activity.
+                        {state.error} — visit GitHub directly to view full
+                        activity.
                       </p>
                     </div>
                   </div>
@@ -264,7 +283,10 @@ export default function GitHubActivity() {
                             );
                           }
 
-                          const level = Math.min(4, Math.max(0, day.level || 0));
+                          const level = Math.min(
+                            4,
+                            Math.max(0, day.level || 0),
+                          );
                           return (
                             <button
                               key={day.date}

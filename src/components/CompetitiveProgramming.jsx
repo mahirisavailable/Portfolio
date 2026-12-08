@@ -1,10 +1,9 @@
-import { useEffect, useState, useCallback } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { AlertCircle, ArrowUpRight, RefreshCw, Trophy } from 'lucide-react';
-import { PROFILE } from '../data/profile';
-import { fetchCodeforcesStats } from '../services/codeforces';
-import RatingProgressChart from './RatingProgressChart';
-import SectionHeader from './SectionHeader';
+import { useEffect, useState, useCallback } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { AlertCircle, ArrowUpRight, RefreshCw, Trophy } from "lucide-react";
+import { PROFILE } from "../data/profile";
+import { fetchCodeforcesStats } from "../services/codeforces";
+import RatingProgressChart from "./RatingProgressChart";
 
 function StatCell({ label, value, highlight = false, capitalizeValue = true }) {
   return (
@@ -14,10 +13,10 @@ function StatCell({ label, value, highlight = false, capitalizeValue = true }) {
       </dt>
       <dd
         className={`mt-1.5 font-display text-lg font-bold tracking-tight break-words sm:text-xl lg:text-2xl ${
-          capitalizeValue ? 'capitalize' : ''
-        } ${highlight ? 'text-[var(--accent-ink)]' : 'text-[var(--text-primary)]'}`}
+          capitalizeValue ? "capitalize" : ""
+        } ${highlight ? "text-[var(--accent-ink)]" : "text-[var(--text-primary)]"}`}
       >
-        {value ?? '—'}
+        {value ?? "—"}
       </dd>
     </div>
   );
@@ -46,7 +45,11 @@ function PanelSkeleton() {
 export default function CompetitiveProgramming() {
   const prefersReducedMotion = useReducedMotion();
 
-  const [cfState, setCfState] = useState({ loading: true, data: null, error: null });
+  const [cfState, setCfState] = useState({
+    loading: true,
+    data: null,
+    error: null,
+  });
 
   const loadCodeforces = useCallback(async () => {
     setCfState({ loading: true, data: null, error: null });
@@ -57,7 +60,7 @@ export default function CompetitiveProgramming() {
       setCfState({
         loading: false,
         data: null,
-        error: err?.message || 'Unable to reach Codeforces API',
+        error: err?.message || "Unable to reach Codeforces API",
       });
     }
   }, []);
@@ -74,7 +77,7 @@ export default function CompetitiveProgramming() {
           setCfState({
             loading: false,
             data: null,
-            error: err?.message || 'Unable to reach Codeforces API',
+            error: err?.message || "Unable to reach Codeforces API",
           });
         }
       }
@@ -98,7 +101,10 @@ export default function CompetitiveProgramming() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
         >
-          <SectionHeader label="Competitive Programming" />
+          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
+            <span>/* COMPETITIVE PROGRAMMING */</span>
+            <span className="h-px flex-1 bg-[var(--border)]" />
+          </div>
 
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -123,8 +129,10 @@ export default function CompetitiveProgramming() {
                     Codeforces
                   </h3>
                   <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)]">
-                    handle:{' '}
-                    <span className="text-[var(--text-primary)]">{PROFILE.handles.codeforces}</span>
+                    handle:{" "}
+                    <span className="text-[var(--text-primary)]">
+                      {PROFILE.handles.codeforces}
+                    </span>
                   </p>
                 </div>
 
@@ -181,28 +189,28 @@ export default function CompetitiveProgramming() {
                   <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                     <StatCell
                       label="Current Rating"
-                      value={cfState.data.rating ?? 'Unrated'}
+                      value={cfState.data.rating ?? "Unrated"}
                     />
                     <StatCell
                       label="Max Rating"
-                      value={cfState.data.maxRating ?? 'Unrated'}
+                      value={cfState.data.maxRating ?? "Unrated"}
                       highlight
                     />
                     <StatCell
                       label="Current Rank"
-                      value={cfState.data.rank ?? 'Unrated'}
+                      value={cfState.data.rank ?? "Unrated"}
                     />
                     <StatCell
                       label="Max Rank"
-                      value={cfState.data.maxRank ?? 'Unrated'}
+                      value={cfState.data.maxRank ?? "Unrated"}
                       highlight
                     />
                     <StatCell
                       label="Solved Problems"
                       value={
-                        typeof cfState.data.solvedCount === 'number'
+                        typeof cfState.data.solvedCount === "number"
                           ? cfState.data.solvedCount
-                          : '—'
+                          : "—"
                       }
                     />
                     <StatCell
@@ -210,7 +218,7 @@ export default function CompetitiveProgramming() {
                       value={
                         Array.isArray(cfState.data.ratingHistory)
                           ? cfState.data.ratingHistory.length
-                          : '—'
+                          : "—"
                       }
                     />
                   </dl>
@@ -273,16 +281,31 @@ export default function CompetitiveProgramming() {
                         rel="noopener noreferrer"
                         className="inline-flex w-fit shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
                       >
-                        <span>{item.verificationLabel || 'Verify Standings'}</span>
+                        <span>
+                          {item.verificationLabel || "Verify Standings"}
+                        </span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     )}
                   </div>
 
                   <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                    <StatCell label="Team" value={item.team} capitalizeValue={false} />
-                    <StatCell label="Position" value={item.rank} highlight capitalizeValue={false} />
-                    <StatCell label="Field Size" value={item.participants} capitalizeValue={false} />
+                    <StatCell
+                      label="Team"
+                      value={item.team}
+                      capitalizeValue={false}
+                    />
+                    <StatCell
+                      label="Position"
+                      value={item.rank}
+                      highlight
+                      capitalizeValue={false}
+                    />
+                    <StatCell
+                      label="Field Size"
+                      value={item.participants}
+                      capitalizeValue={false}
+                    />
                   </dl>
                 </article>
               ))}
