@@ -84,39 +84,14 @@ export default function RatingProgressChart({ history, loading, error, handle })
 
   return (
     <article className="mt-6 border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-end">
-        <div>
-          <div className="flex items-center gap-2 font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
-            <TrendingUp className="h-3.5 w-3.5" />
-            <span>Rating Progression</span>
-          </div>
-          <h3 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-            Codeforces Contest History
-          </h3>
+      <div className="border-b border-[var(--border)] pb-5">
+        <div className="flex items-center gap-2 font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
+          <TrendingUp className="h-3.5 w-3.5" />
+          <span>Rating Progression</span>
         </div>
-
-        {chart && (
-          <div className="flex flex-wrap items-center gap-4 font-mono-tech text-xs">
-            <span className="text-[var(--text-secondary)]">
-              Contests:{' '}
-              <strong className="font-semibold text-[var(--text-primary)]">
-                {chart.points.length}
-              </strong>
-            </span>
-            <span className="text-[var(--text-secondary)]">
-              Peak:{' '}
-              <strong className="font-semibold text-[var(--accent-ink)]">
-                {chart.peakPoint.newRating}
-              </strong>
-            </span>
-            <span className="text-[var(--text-secondary)]">
-              Latest:{' '}
-              <strong className="font-semibold text-[var(--text-primary)]">
-                {chart.latestPoint.newRating}
-              </strong>
-            </span>
-          </div>
-        )}
+        <h3 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
+          Codeforces Contest History
+        </h3>
       </div>
 
       {/* Loading Skeleton */}

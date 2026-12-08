@@ -1,30 +1,21 @@
 import { useEffect, useState, useCallback } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { AlertCircle, ArrowUpRight, RefreshCw, Terminal } from 'lucide-react';
+import { AlertCircle, ArrowUpRight, RefreshCw, Trophy } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { fetchCodeforcesStats, fetchLeetCodeStats } from '../services/codeforces';
+import { fetchCodeforcesStats } from '../services/codeforces';
 import RatingProgressChart from './RatingProgressChart';
 
-function StatCell({ label, value }) {
+function StatCell({ label, value, highlight = false, capitalizeValue = true }) {
   return (
     <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
       <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
         {label}
       </dt>
-      <dd className="mt-1.5 font-display text-xl font-bold tracking-tight text-[var(--text-primary)] capitalize sm:text-2xl">
-        {value ?? '—'}
-      </dd>
-    </div>
-  );
-}
-
-function StatCell2({ label, value }) {
-  return (
-    <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
-      <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
-        {label}
-      </dt>
-      <dd className="mt-1 font-display text-2xl font-bold text-[var(--accent-ink)] capitalize sm:text-2xl">
+      <dd
+        className={`mt-1.5 font-display text-lg font-bold tracking-tight break-words sm:text-xl lg:text-2xl ${
+          capitalizeValue ? 'capitalize' : ''
+        } ${highlight ? 'text-[var(--accent-ink)]' : 'text-[var(--text-primary)]'}`}
+      >
         {value ?? '—'}
       </dd>
     </div>
@@ -33,11 +24,15 @@ function StatCell2({ label, value }) {
 
 function PanelSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-3" aria-busy="true" aria-label="Loading statistics">
-      {[0, 1, 2, 3].map((i) => (
+    <div
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+      aria-busy="true"
+      aria-label="Loading Codeforces statistics"
+    >
+      {[0, 1, 2, 3, 4, 5].map((i) => (
         <div
           key={i}
-          className="h-[78px] animate-pulse border border-[var(--border)] bg-[var(--bg-secondary)] p-4"
+          className="h-[82px] animate-pulse border border-[var(--border)] bg-[var(--bg-secondary)] p-4"
         >
           <div className="h-2.5 w-16 bg-[var(--border)]" />
           <div className="mt-3 h-5 w-20 bg-[var(--border-strong)]" />
@@ -51,7 +46,6 @@ export default function CompetitiveProgramming() {
   const prefersReducedMotion = useReducedMotion();
 
   const [cfState, setCfState] = useState({ loading: true, data: null, error: null });
-  const [lcState, setLcState] = useState({ loading: true, data: null });
 
   const loadCodeforces = useCallback(async () => {
     setCfState({ loading: true, data: null, error: null });
@@ -82,11 +76,6 @@ export default function CompetitiveProgramming() {
             error: err?.message || 'Unable to reach Codeforces API',
           });
         }
-      }
-
-      const lc = await fetchLeetCodeStats(PROFILE.handles.leetcode);
-      if (!cancelled) {
-        setLcState({ loading: false, data: lc });
       }
     }
 
@@ -124,207 +113,228 @@ export default function CompetitiveProgramming() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {/* Codeforces Panel */}
-            <article className="flex flex-col justify-between border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
-              <div>
-                <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
-                  <div>
-                    <span className="font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
-                      Platform 01
-                    </span>
-                    <h3 className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
-                      Codeforces
-                    </h3>
-                    <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)]">
-                      handle: <span className="text-[var(--text-primary)]">{PROFILE.handles.codeforces}</span>
-                    </p>
-                  </div>
-
-                  <a
-                    href={`https://codeforces.com/profile/${PROFILE.handles.codeforces}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
-                  >
-                    <span>Profile</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+          {/* Primary Codeforces Profile Panel */}
+          <article className="flex flex-col justify-between border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
+            <div>
+              <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
+                <div>
+                  <span className="font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
+                    Primary Judge
+                  </span>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
+                    Codeforces
+                  </h3>
+                  <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)]">
+                    handle:{' '}
+                    <span className="text-[var(--text-primary)]">{PROFILE.handles.codeforces}</span>
+                  </p>
                 </div>
 
-                <div className="mt-6">
-                  {cfState.loading && <PanelSkeleton />}
-
-                  {!cfState.loading && cfState.error && (
-                    <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-5">
-                      <div className="flex items-start gap-3">
-                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
-                        <div>
-                          <p className="text-sm font-medium text-[var(--text-primary)]">
-                            Could not load live Codeforces statistics
-                          </p>
-                          <p className="mt-1 font-mono-tech text-xs text-[var(--text-muted)]">
-                            {cfState.error}
-                          </p>
-                          <div className="mt-4 flex flex-wrap gap-3">
-                            <button
-                              type="button"
-                              onClick={loadCodeforces}
-                              className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
-                            >
-                              <RefreshCw className="h-3 w-3" />
-                              <span>Retry</span>
-                            </button>
-                            <a
-                              href={`https://codeforces.com/profile/${PROFILE.handles.codeforces}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 bg-[var(--accent)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)]"
-                            >
-                              <span>Open Codeforces Profile</span>
-                              <ArrowUpRight className="h-3 w-3" />
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-
-                  {!cfState.loading && cfState.data && (
-                    <dl className="grid grid-cols-2 gap-3">
-                      <StatCell
-                        label="Current Rating"
-                        value={cfState.data.rating ?? 'Unrated'}
-                      />
-                      <StatCell2
-                        label="Max Rating"
-                        value={cfState.data.maxRating ?? 'Unrated'}
-                      />
-                      <StatCell
-                        label="Current Rank"
-                        value={cfState.data.rank ?? 'Unrated'}
-                      />
-                      <StatCell2
-                        label="Max Rank"
-                        value={cfState.data.maxRank ?? 'Unrated'}
-                      />
-                      {typeof cfState.data.solvedCount === 'number' && (
-                        <div className="col-span-2 border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
-                          <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
-                            Solved Problems
-                          </dt>
-                          <dd className="mt-1.5 font-display text-xl font-bold tracking-tight text-[var(--text-primary)] capitalize sm:text-2xl">
-                            {cfState.data.solvedCount}
-                          </dd>
-                        </div>
-                      )}
-                    </dl>
-                  )}
-                </div>
+                <a
+                  href={`https://codeforces.com/profile/${PROFILE.handles.codeforces}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                >
+                  <span>Profile</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4 font-mono-tech text-[11px] text-[var(--text-muted)]">
-                <span>Source: codeforces.com/api</span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                  Public API
-                </span>
-              </div>
-            </article>
+              <div className="mt-6">
+                {cfState.loading && <PanelSkeleton />}
 
-            {/* LeetCode Panel */}
-            <article className="flex flex-col justify-between border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
-              <div>
-                <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
-                  <div>
-                    <span className="font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
-                      Platform 02
-                    </span>
-                    <h3 className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
-                      LeetCode
-                    </h3>
-                    <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)]">
-                      username: <span className="text-[var(--text-primary)]">{PROFILE.handles.leetcode}</span>
-                    </p>
-                  </div>
-
-                  <a
-                    href={`https://leetcode.com/u/${PROFILE.handles.leetcode}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
-                  >
-                    <span>Profile</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-
-                <div className="mt-6">
-                  {lcState.loading && <PanelSkeleton />}
-
-                  {!lcState.loading && lcState.data ? (
-                    <dl className="grid grid-cols-2 gap-3">
-                      <StatCell2
-                        label="Total Solved"
-                        value={lcState.data.totalSolved}
-                      />
-                      <StatCell
-                        label="Easy"
-                        value={lcState.data.easySolved}
-                      />
-                      <StatCell
-                        label="Medium"
-                        value={lcState.data.mediumSolved}
-                      />
-                      <StatCell
-                        label="Hard"
-                        value={lcState.data.hardSolved}
-                      />
-                    </dl>
-                  ) : null}
-
-                  {!lcState.loading && !lcState.data && (
-                    <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-5">
-                      <div className="flex items-start gap-3">
-                        <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
-                        <div>
-                          <p className="text-sm font-medium text-[var(--text-primary)]">
-                            View live problem-solving activity on LeetCode
-                          </p>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                            LeetCode does not expose an unauthenticated browser-accessible public API
-                            without CORS restrictions. To avoid displaying unverified numbers, no
-                            synthetic counts are shown.
-                          </p>
+                {!cfState.loading && cfState.error && (
+                  <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-5">
+                    <div className="flex items-start gap-3">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
+                      <div>
+                        <p className="text-sm font-medium text-[var(--text-primary)]">
+                          Could not load live Codeforces statistics
+                        </p>
+                        <p className="mt-1 font-mono-tech text-xs text-[var(--text-muted)]">
+                          {cfState.error}
+                        </p>
+                        <div className="mt-4 flex flex-wrap gap-3">
+                          <button
+                            type="button"
+                            onClick={loadCodeforces}
+                            className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                          >
+                            <RefreshCw className="h-3 w-3" />
+                            <span>Retry</span>
+                          </button>
                           <a
-                            href={`https://leetcode.com/u/${PROFILE.handles.leetcode}/`}
+                            href={`https://codeforces.com/profile/${PROFILE.handles.codeforces}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-4 inline-flex items-center gap-1.5 bg-[var(--accent)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
+                            className="inline-flex items-center gap-1.5 bg-[var(--accent)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)]"
                           >
-                            <span>Open LeetCode Profile</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" />
+                            <span>Open Codeforces Profile</span>
+                            <ArrowUpRight className="h-3 w-3" />
                           </a>
                         </div>
                       </div>
                     </div>
-                  )}
-                </div>
-              </div>
+                  </div>
+                )}
 
-              <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4 font-mono-tech text-[11px] text-[var(--text-muted)]">
-                <span>leetcode.com/u/{PROFILE.handles.leetcode}</span>
-                <span>DSA &amp; Interview Prep</span>
+                {!cfState.loading && cfState.data && (
+                  <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                    <StatCell
+                      label="Current Rating"
+                      value={cfState.data.rating ?? 'Unrated'}
+                    />
+                    <StatCell
+                      label="Max Rating"
+                      value={cfState.data.maxRating ?? 'Unrated'}
+                      highlight
+                    />
+                    <StatCell
+                      label="Current Rank"
+                      value={cfState.data.rank ?? 'Unrated'}
+                    />
+                    <StatCell
+                      label="Max Rank"
+                      value={cfState.data.maxRank ?? 'Unrated'}
+                      highlight
+                    />
+                    <StatCell
+                      label="Solved Problems"
+                      value={
+                        typeof cfState.data.solvedCount === 'number'
+                          ? cfState.data.solvedCount
+                          : '—'
+                      }
+                    />
+                    <StatCell
+                      label="Contests"
+                      value={
+                        Array.isArray(cfState.data.ratingHistory)
+                          ? cfState.data.ratingHistory.length
+                          : '—'
+                      }
+                    />
+                  </dl>
+                )}
               </div>
-            </article>
-          </div>
+            </div>
 
+            <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4 font-mono-tech text-[11px] text-[var(--text-muted)]">
+              <span>Source: codeforces.com/api</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                Public API
+              </span>
+            </div>
+          </article>
+
+          {/* Codeforces Rating Progress Graph */}
           <RatingProgressChart
             history={cfState.data?.ratingHistory}
             loading={cfState.loading}
             error={cfState.error}
             handle={PROFILE.handles.codeforces}
           />
+
+          {/* Contest Milestones */}
+          <div className="mt-10">
+            <div className="mb-5 flex items-center justify-between">
+              <h3 className="font-mono-tech text-xs tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                Contest Milestones
+              </h3>
+              <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                Verified Official Standings
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              {PROFILE.cpAchievements.map((item) => (
+                <article
+                  key={item.title}
+                  className="border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8"
+                >
+                  <div className="flex flex-col justify-between gap-4 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-start">
+                    <div>
+                      <div className="flex items-center gap-2 font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
+                        <Trophy className="h-3.5 w-3.5" />
+                        <span>{item.badge}</span>
+                      </div>
+                      <h4 className="mt-2 font-display text-xl font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1.5 font-mono-tech text-xs text-[var(--text-secondary)]">
+                        {item.subtitle || item.institution}
+                      </p>
+                    </div>
+
+                    {item.verificationUrl && (
+                      <a
+                        href={item.verificationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex w-fit shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                      >
+                        <span>{item.verificationLabel || 'Verify Standings'}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+
+                  <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <StatCell label="Team" value={item.team} capitalizeValue={false} />
+                    <StatCell label="Position" value={item.rank} highlight capitalizeValue={false} />
+                    <StatCell label="Field Size" value={item.participants} capitalizeValue={false} />
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* Other Competitive Programming Profiles */}
+          <div className="mt-10">
+            <div className="mb-5 flex items-center justify-between">
+              <h3 className="font-mono-tech text-xs tracking-[0.16em] text-[var(--text-muted)] uppercase">
+                Other CP Profiles
+              </h3>
+              <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                Online Judges &amp; Practice Platforms
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
+              {PROFILE.otherCpProfiles.map((platform) => (
+                <a
+                  key={platform.name}
+                  href={platform.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between bg-[var(--bg-card)] p-6 transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono-tech text-[11px] text-[var(--accent-ink)]">
+                        {platform.index}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-ink)]" />
+                    </div>
+
+                    <h4 className="mt-4 font-display text-lg font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-ink)]">
+                      {platform.name}
+                    </h4>
+
+                    <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)]">
+                      @{platform.handle}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 border-t border-[var(--border)] pt-3.5 font-mono-tech text-[11px] text-[var(--text-muted)]">
+                    {platform.focus}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

@@ -3,7 +3,8 @@ import { motion, useMotionValue, useReducedMotion, AnimatePresence } from 'frame
 
 export default function CustomCursor() {
   const prefersReducedMotion = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
+  const [finePointer, setFinePointer] = useState(false);
+  const [touchInput, setTouchInput] = useState(false);
   const [visible, setVisible] = useState(false);
   const [cursorMode, setCursorMode] = useState('default'); // 'default' | 'link' | 'hidden'
 
@@ -12,27 +13,47 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (prefersReducedMotion) {
-      setEnabled(false);
+      setFinePointer(false);
       return;
     }
 
     const media = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const updateMedia = () => setEnabled(media.matches);
+    const updateMedia = () => setFinePointer(media.matches);
     updateMedia();
 
     media.addEventListener('change', updateMedia);
     return () => media.removeEventListener('change', updateMedia);
   }, [prefersReducedMotion]);
 
+  const enabled = finePointer && !touchInput && !prefersReducedMotion;
+
   useEffect(() => {
     const root = document.documentElement;
-    if (enabled && !prefersReducedMotion) {
+    if (enabled) {
       root.classList.add('custom-cursor-active');
     } else {
       root.classList.remove('custom-cursor-active');
     }
     return () => root.classList.remove('custom-cursor-active');
-  }, [enabled, prefersReducedMotion]);
+  }, [enabled]);
+
+  useEffect(() => {
+    const handlePointer = (e) => {
+      if (e.pointerType === 'touch') {
+        setTouchInput(true);
+        setVisible(false);
+      } else if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
+        setTouchInput(false);
+      }
+    };
+
+    window.addEventListener('pointerdown', handlePointer, { passive: true });
+    window.addEventListener('pointermove', handlePointer, { passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', handlePointer);
+      window.removeEventListener('pointermove', handlePointer);
+    };
+  }, []);
 
   useEffect(() => {
     if (!enabled) return;
@@ -68,12 +89,12 @@ export default function CustomCursor() {
     };
   }, [enabled, cursorX, cursorY]);
 
-  if (!enabled || prefersReducedMotion) return null;
+  if (!enabled) return null;
 
   const isVisible = visible && cursorMode !== 'hidden';
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100] hidden md:block">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100]">
       <motion.div
         style={{
           x: cursorX,

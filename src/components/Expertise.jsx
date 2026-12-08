@@ -34,7 +34,7 @@ export default function Expertise() {
           </h2>
 
           {/* 2x2 Hairline Editorial Grid */}
-          <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
+          <div className="mt-10 grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
             {PROFILE.expertise.map((item, idx) => {
               const Icon = ICONS[item.number] || Terminal;
               return (

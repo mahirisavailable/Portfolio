@@ -96,13 +96,64 @@ export const PROFILE = {
     codeforces: "mahirisbusy",
     leetcode: "mahirisbusy",
     codechef: "mahirisbusy",
+    atcoder: "mahirisbusy",
+    vjudge: "mahirisbusy",
+    itchio: "mahirisbusy",
   },
+  cpAchievements: [
+    {
+      index: "01",
+      badge: "ICPC · Team Contest · 2026",
+      title: "ICPC Asia Dhaka Regional 2026",
+      team: "BUET_Coughing_Babies",
+      subtitle: "Online Preliminary Contest · Hosted by IUBAT",
+      rank: "166th",
+      participants: "1,200+ teams",
+      verificationUrl: "https://bapsoj.org/contests/icpc-26-preli/standings",
+      verificationLabel: "Verify Standings",
+    },
+  ],
+  otherCpProfiles: [
+    {
+      index: "01",
+      name: "LeetCode",
+      handle: "mahirisbusy",
+      url: "https://leetcode.com/u/mahirisbusy/",
+      focus: "Data Structures & Algorithms",
+    },
+    {
+      index: "02",
+      name: "CodeChef",
+      handle: "mahirisbusy",
+      url: "https://www.codechef.com/users/mahirisbusy",
+      focus: "Competitive Contests",
+    },
+    {
+      index: "03",
+      name: "AtCoder",
+      handle: "mahirisbusy",
+      url: "https://atcoder.jp/users/mahirisbusy",
+      focus: "Algorithmic Contests",
+    },
+    {
+      index: "04",
+      name: "VJudge",
+      handle: "mahirisbusy",
+      url: "https://vjudge.net/user/mahirisbusy",
+      focus: "Virtual Contests & Problem Sets",
+    },
+  ],
   email: "mahirisbusy69@gmail.com",
   socials: [
     {
       name: "GitHub",
       handle: "@mahirisavailable",
       url: "https://github.com/mahirisavailable",
+    },
+    {
+      name: "Itch.io",
+      handle: "mahirisbusy.itch.io",
+      url: "https://mahirisbusy.itch.io/",
     },
     {
       name: "Instagram",
@@ -113,21 +164,6 @@ export const PROFILE = {
       name: "Facebook",
       handle: "maaahirrrr",
       url: "https://www.facebook.com/maaahirrrr/",
-    },
-    {
-      name: "Codeforces",
-      handle: "mahirisbusy",
-      url: "https://codeforces.com/profile/mahirisbusy",
-    },
-    {
-      name: "LeetCode",
-      handle: "mahirisbusy",
-      url: "https://leetcode.com/u/mahirisbusy/",
-    },
-    {
-      name: "CodeChef",
-      handle: "mahirisbusy",
-      url: "https://www.codechef.com/users/mahirisbusy",
     },
   ],
   navLinks: [

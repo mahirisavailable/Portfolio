@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
@@ -6,25 +6,46 @@ import ThemeToggle from './ThemeToggle';
 
 export default function Navbar({ activeSection, theme, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') setMobileOpen(false);
     };
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setMobileOpen(false);
+    };
+    const handlePointerDown = (e) => {
+      if (mobileOpen && headerRef.current && !headerRef.current.contains(e.target)) {
+        setMobileOpen(false);
+      }
+    };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+    window.addEventListener('resize', handleResize);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [mobileOpen]);
 
   const handleNavClick = (id) => {
     setMobileOpen(false);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg-primary)_86%,transparent)] backdrop-blur-md">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--bg-primary)_86%,transparent)] backdrop-blur-md"
+    >
       <nav
         aria-label="Primary navigation"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"
@@ -99,18 +120,18 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
         </div>
       </nav>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Dropdown Menu (absolute overlay so toggling never shifts sticky header height) */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-nav-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg-secondary)] md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="absolute top-full right-0 left-0 z-50 border-t border-b border-[var(--border)] bg-[var(--bg-secondary)] shadow-xl md:hidden"
           >
-            <ul className="flex flex-col px-4 py-3" role="list">
+            <ul className="flex flex-col px-4 py-2" role="list">
               {PROFILE.navLinks.map((item, idx) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -121,7 +142,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between border-b border-[var(--border)] py-3 font-mono-tech text-xs tracking-wider uppercase last:border-b-0 ${
+                      className={`flex items-center justify-between border-b border-[var(--border)] py-3.5 font-mono-tech text-xs tracking-wider uppercase last:border-b-0 ${
                         isActive ? 'text-[var(--accent-ink)]' : 'text-[var(--text-secondary)]'
                       }`}
                     >

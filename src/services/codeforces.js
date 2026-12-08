@@ -69,43 +69,6 @@ export async function fetchCodeforcesStats(handle) {
   };
 }
 
-export async function fetchLeetCodeStats(username) {
-  // LeetCode blocks direct browser GraphQL requests via CORS.
-  // Attempt a public CORS-friendly community endpoint; fall back cleanly if unavailable.
-  const endpoints = [
-    `https://alfa-leetcode-api.onrender.com/${encodeURIComponent(username)}/solved`,
-    `https://leetcode-stats-api.herokuapp.com/${encodeURIComponent(username)}`,
-  ];
-
-  for (const url of endpoints) {
-    try {
-      const data = await fetchJsonWithTimeout(url, 5500);
-      if (data && typeof data.totalSolved === 'number') {
-        return {
-          totalSolved: data.totalSolved,
-          easySolved: typeof data.easySolved === 'number' ? data.easySolved : null,
-          mediumSolved: typeof data.mediumSolved === 'number' ? data.mediumSolved : null,
-          hardSolved: typeof data.hardSolved === 'number' ? data.hardSolved : null,
-          ranking: typeof data.ranking === 'number' ? data.ranking : null,
-        };
-      }
-      if (data && typeof data.solvedProblem === 'number') {
-        return {
-          totalSolved: data.solvedProblem,
-          easySolved: typeof data.easySolved === 'number' ? data.easySolved : null,
-          mediumSolved: typeof data.mediumSolved === 'number' ? data.mediumSolved : null,
-          hardSolved: typeof data.hardSolved === 'number' ? data.hardSolved : null,
-          ranking: null,
-        };
-      }
-    } catch {
-      // Try next fallback endpoint
-    }
-  }
-
-  return null;
-}
-
 export async function fetchGitHubActivity(username) {
   const [contribRes, userRes] = await Promise.all([
     fetchJsonWithTimeout(

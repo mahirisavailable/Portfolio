@@ -76,6 +76,10 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
+  section[id] {
+    scroll-margin-top: 4rem;
+  }
+
   ::selection {
     background-color: var(--accent);
     color: var(--accent-on-fill);

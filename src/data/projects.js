@@ -66,7 +66,7 @@ export const SECONDARY_PROJECTS = [
     index: '04',
     title: 'Developer Portfolio',
     description:
-      'Personal portfolio showcasing technical skills and software projects, live Codeforces and LeetCode progress, and GitHub contribution activity with dark/light theming',
+      'Personal portfolio showcasing technical skills and software projects, live Codeforces rating progress, and GitHub contribution activity with dark/light theming',
     technologies: ['React', 'Tailwind CSS', 'Vite'],
     links: {
       repo: 'https://github.com/mahirisavailable/Portfolio',
