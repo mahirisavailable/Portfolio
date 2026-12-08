@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { AlertCircle, ArrowUpRight, Github, RefreshCw } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import { fetchGitHubActivity } from '../services/codeforces';
+import SectionHeader from './SectionHeader';
 
 const LEVEL_COLORS = [
   'var(--heatmap-0)',
@@ -108,10 +109,7 @@ export default function GitHubActivity() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>06 // GITHUB ACTIVITY</span>
-            <span className="h-px flex-1 bg-[var(--border)]" />
-          </div>
+          <SectionHeader label="GitHub Activity" />
 
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>

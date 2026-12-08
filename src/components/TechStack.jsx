@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { PROFILE } from "../data/profile";
+import SectionHeader from "./SectionHeader";
 
 export default function TechStack() {
   const prefersReducedMotion = useReducedMotion();
@@ -16,10 +17,7 @@ export default function TechStack() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>03 // TECH STACK</span>
-            <span className="h-px flex-1 bg-[var(--border)]" />
-          </div>
+          <SectionHeader label="Tech Stack" />
 
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Tools I work with
@@ -32,10 +30,7 @@ export default function TechStack() {
                 className="grid grid-cols-1 gap-4 px-6 py-6 sm:px-8 md:grid-cols-12 md:items-center"
               >
                 <div className="md:col-span-4">
-                  <span className="font-mono-tech text-[11px] tracking-widest text-[var(--text-muted)] uppercase">
-                    {group.code}
-                  </span>
-                  <h3 className="mt-1 font-display text-lg font-semibold text-[var(--text-primary)]">
+                  <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                     {group.category}
                   </h3>
                 </div>

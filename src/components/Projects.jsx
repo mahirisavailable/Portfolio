@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Github, Layers, Maximize2, X } from "lucide-react";
 import { FEATURED_PROJECTS, SECONDARY_PROJECTS } from "../data/projects";
+import SectionHeader from "./SectionHeader";
 
 export default function Projects() {
   const prefersReducedMotion = useReducedMotion();
@@ -28,10 +29,7 @@ export default function Projects() {
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>04 // FEATURED WORK</span>
-            <span className="h-px flex-1 bg-[var(--border)]" />
-          </div>
+          <SectionHeader label="Featured Work" />
 
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>

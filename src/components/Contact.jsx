@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import SectionHeader from './SectionHeader';
 
 export default function Contact() {
   const prefersReducedMotion = useReducedMotion();
@@ -30,10 +31,7 @@ export default function Contact() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>07 // CONTACT</span>
-            <span className="h-px flex-1 bg-[var(--border)]" />
-          </div>
+          <SectionHeader label="Contact" />
 
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">

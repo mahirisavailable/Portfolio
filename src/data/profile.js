@@ -65,22 +65,18 @@ export const PROFILE = {
   techStack: [
     {
       category: "Languages",
-      code: "LANG_01",
       items: ["C", "C++", "Python", "HTML", "CSS", "JavaScript"],
     },
     {
       category: "Libraries",
-      code: "LIB_02",
       items: ["Raylib"],
     },
     {
       category: "Technologies",
-      code: "TECH_03",
       items: ["VSCode", "Unity", "Antigravity"],
     },
     {
       category: "Focus Areas",
-      code: "AREA_04",
       items: [
         "Data Structures",
         "Algorithms",

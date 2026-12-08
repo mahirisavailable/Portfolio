@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Binary, Cpu, Gamepad2, Terminal } from "lucide-react";
 import { PROFILE } from "../data/profile";
+import SectionHeader from "./SectionHeader";
 
 const ICONS = {
   "01": Terminal,
@@ -24,10 +25,7 @@ export default function Expertise() {
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>02 // WHAT I DO</span>
-            <span className="h-px flex-1 bg-[var(--border)]" />
-          </div>
+          <SectionHeader label="What I Do" />
 
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Where I spend my time
