@@ -17,15 +17,15 @@ export const PROFILE = {
   aboutFacts: [
     {
       label: "University",
-      value: "Bangladesh University of Engineering & Technology",
+      value: "Bangladesh University of Engineering & Technology (BUET)",
     },
     {
-      label: "Focus",
-      value: "Data Structures & Algorithms",
+      label: "Department",
+      value: "Computer Science & Engineering (CSE)",
     },
     {
       label: "Interests",
-      value: "Competitive Programming, Systems, Game Development",
+      value: "Competitive Programming, Project Development",
     },
     {
       label: "Current mindset",
