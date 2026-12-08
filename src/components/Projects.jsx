@@ -29,14 +29,14 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
         >
           <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>/* FEATURED WORK */</span>
+            <span>/* THINGS I'VE BUILT */</span>
             <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-                Selected projects
+                Featured Works
               </h2>
               <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
                 Practical implementations across game logic, software concepts,
