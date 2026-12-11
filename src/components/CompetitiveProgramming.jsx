@@ -1,9 +1,11 @@
-import { useEffect, useState, useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Suspense, lazy, useEffect, useState, useCallback } from "react";
+import { m, useReducedMotion } from "framer-motion";
 import { AlertCircle, ArrowUpRight, RefreshCw, Trophy } from "lucide-react";
 import { PROFILE } from "../data/profile";
 import { fetchCodeforcesStats } from "../services/codeforces";
-import RatingProgressChart from "./RatingProgressChart";
+import BrandIcon from "./BrandIcon";
+
+const RatingProgressChart = lazy(() => import("./RatingProgressChart"));
 
 function StatCell({ label, value, highlight = false, capitalizeValue = true }) {
   return (
@@ -54,7 +56,9 @@ export default function CompetitiveProgramming() {
   const loadCodeforces = useCallback(async () => {
     setCfState({ loading: true, data: null, error: null });
     try {
-      const data = await fetchCodeforcesStats(PROFILE.handles.codeforces);
+      const data = await fetchCodeforcesStats(PROFILE.handles.codeforces, {
+        forceRefresh: true,
+      });
       setCfState({ loading: false, data, error: null });
     } catch (err) {
       setCfState({
@@ -95,7 +99,7 @@ export default function CompetitiveProgramming() {
       className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -125,8 +129,12 @@ export default function CompetitiveProgramming() {
                   <span className="font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
                     Primary Judge
                   </span>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
-                    Codeforces
+                  <h3 className="mt-1 flex items-center gap-2.5 font-display text-2xl font-bold text-[var(--text-primary)]">
+                    <BrandIcon
+                      name="Codeforces"
+                      className="h-6 w-6 shrink-0 text-[var(--text-secondary)]"
+                    />
+                    <span>Codeforces</span>
                   </h3>
                   <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)]">
                     handle:{" "}
@@ -236,12 +244,20 @@ export default function CompetitiveProgramming() {
           </article>
 
           {/* Codeforces Rating Progress Graph */}
-          <RatingProgressChart
-            history={cfState.data?.ratingHistory}
-            loading={cfState.loading}
-            error={cfState.error}
-            handle={PROFILE.handles.codeforces}
-          />
+          <Suspense
+            fallback={
+              <article className="mt-6 border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
+                <div className="h-56 animate-pulse border border-[var(--border)] bg-[var(--bg-secondary)]" />
+              </article>
+            }
+          >
+            <RatingProgressChart
+              history={cfState.data?.ratingHistory}
+              loading={cfState.loading}
+              error={cfState.error}
+              handle={PROFILE.handles.codeforces}
+            />
+          </Suspense>
 
           {/* Contest Milestones */}
           <div className="mt-10">
@@ -340,8 +356,12 @@ export default function CompetitiveProgramming() {
                       <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-ink)]" />
                     </div>
 
-                    <h4 className="mt-4 font-display text-lg font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-ink)]">
-                      {platform.name}
+                    <h4 className="mt-4 flex items-center gap-2 font-display text-lg font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-ink)]">
+                      <BrandIcon
+                        name={platform.name}
+                        className="h-5 w-5 shrink-0 text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent-ink)]"
+                      />
+                      <span>{platform.name}</span>
                     </h4>
 
                     <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)]">
@@ -356,7 +376,7 @@ export default function CompetitiveProgramming() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

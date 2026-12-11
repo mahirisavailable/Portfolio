@@ -1,19 +1,49 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Github, Layers, Maximize2, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { ArrowUpRight, Layers, Maximize2, X } from "lucide-react";
 import { FEATURED_PROJECTS, SECONDARY_PROJECTS } from "../data/projects";
+import BrandIcon from "./BrandIcon";
 
 export default function Projects() {
   const prefersReducedMotion = useReducedMotion();
   const [previewProject, setPreviewProject] = useState(null);
+  const closeButtonRef = useRef(null);
+  const lastFocusedRef = useRef(null);
+
+  const openPreview = (project) => {
+    lastFocusedRef.current = document.activeElement;
+    setPreviewProject(project);
+  };
 
   useEffect(() => {
     if (!previewProject) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusFrame = requestAnimationFrame(() => {
+      closeButtonRef.current?.focus();
+    });
+
     const handleKeyDown = (e) => {
-      if (e.key === "Escape") setPreviewProject(null);
+      if (e.key === "Escape") {
+        setPreviewProject(null);
+      } else if (e.key === "Tab") {
+        e.preventDefault();
+        closeButtonRef.current?.focus();
+      }
     };
+
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      cancelAnimationFrame(focusFrame);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      if (lastFocusedRef.current instanceof HTMLElement) {
+        lastFocusedRef.current.focus();
+        lastFocusedRef.current = null;
+      }
+    };
   }, [previewProject]);
 
   return (
@@ -22,7 +52,7 @@ export default function Projects() {
       className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
@@ -50,7 +80,7 @@ export default function Projects() {
             {FEATURED_PROJECTS.map((project, idx) => {
               const reverse = idx % 2 === 1;
               return (
-                <motion.article
+                <m.article
                   key={project.id}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -61,7 +91,7 @@ export default function Projects() {
                   {/* Visual Preview */}
                   <button
                     type="button"
-                    onClick={() => setPreviewProject(project)}
+                    onClick={() => openPreview(project)}
                     data-cursor="interactive"
                     aria-label={`Inspect ${project.title} preview image`}
                     className={`group/img relative aspect-video w-full overflow-hidden bg-[var(--bg-secondary)] text-left lg:aspect-auto lg:min-h-[340px] lg:col-span-7 ${
@@ -148,9 +178,12 @@ export default function Projects() {
                           href={project.links.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                          className="group/repo inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
                         >
-                          <Github className="h-3.5 w-3.5" />
+                          <BrandIcon
+                            name="GitHub"
+                            className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] transition-colors group-hover/repo:text-[var(--accent-ink)]"
+                          />
                           <span>Repository</span>
                         </a>
                       )}
@@ -177,7 +210,7 @@ export default function Projects() {
                       )}
                     </div>
                   </div>
-                </motion.article>
+                </m.article>
               );
             })}
           </div>
@@ -228,9 +261,12 @@ export default function Projects() {
                         href={item.links.repo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-ink)]"
+                        className="group/repo inline-flex items-center gap-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-ink)]"
                       >
-                        <Github className="h-3 w-3" />
+                        <BrandIcon
+                          name="GitHub"
+                          className="h-3 w-3 shrink-0 text-[var(--text-secondary)] transition-colors group-hover/repo:text-[var(--accent-ink)]"
+                        />
                         <span>Code</span>
                       </a>
                     ) : null}
@@ -257,12 +293,12 @@ export default function Projects() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
       {/* Preview Lightbox Modal */}
       <AnimatePresence>
         {previewProject && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -273,7 +309,7 @@ export default function Projects() {
             aria-label={`${previewProject.title} preview`}
             className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-6"
           >
-            <motion.div
+            <m.div
               initial={
                 prefersReducedMotion ? false : { scale: 0.96, opacity: 0 }
               }
@@ -293,6 +329,7 @@ export default function Projects() {
                   </h3>
                 </div>
                 <button
+                  ref={closeButtonRef}
                   type="button"
                   onClick={() => setPreviewProject(null)}
                   aria-label="Close preview"
@@ -308,8 +345,8 @@ export default function Projects() {
                   className="max-h-[75vh] w-full object-contain"
                 />
               </div>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         )}
       </AnimatePresence>
     </section>

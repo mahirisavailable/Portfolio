@@ -1,5 +1,5 @@
 import pacmanPreview from '../assets/pacman-preview.jpg';
-import inventoryPreview from '../assets/inventory-preview.jpg';
+import ninthFloorPreview from '../assets/ninth-floor-preview.jpg';
 import aniblogPreview from '../assets/aniblog-preview.png';
 
 export const FEATURED_PROJECTS = [
@@ -9,7 +9,7 @@ export const FEATURED_PROJECTS = [
     title: 'PacMan: Remix',
     category: 'Game Development · University Project',
     description:
-      'A C-based implementation of the classic Pac-Man game, developed as a university project focusing on game logic, input handling, ghost behavior, and fundamental game development concepts',
+      'A C-based implementation of the classic Pac-Man game, developed as a university project focusing on game logic, ghost behavior, and fundamental game development concepts',
     technologies: ['C', 'Raylib'],
     image: pacmanPreview,
     imageAlt:
@@ -18,26 +18,28 @@ export const FEATURED_PROJECTS = [
     links: {
       repo: 'https://github.com/mahirisavailable/PacMan',
       demo: 'https://mahirisbusy.itch.io/pacman-remix',
-      demoLabel: 'Download on Itch.io',
+      demoLabel: 'Download',
     },
     accentStyle: 'arcade',
   },
   {
-    id: 'inventory-management',
+    id: 'ninth-floor',
     index: '02',
-    title: 'Inventory Management System',
-    category: 'Hackathon Concept · Retail Analytics',
+    title: 'Ninth Floor',
+    category: 'Game Development · Intra BUET Game Jam',
     description:
-      'A software concept designed to help small retailers make better inventory decisions by analyzing sales patterns, monitoring stock levels, and reducing overstocking and stockouts',
-    technologies: [],
-    placeholderTags: ['Concept / Architecture', 'lorem__ stack-tbd'],
-    image: inventoryPreview,
+      'A narrative detective game built around Degrees of Freedom, where interrogating suspects, gathering evidence, and solving puzzles progressively unlocks 1D, 2D, and 3D movement',
+    technologies: ['Unity', 'C#'],
+    image: ninthFloorPreview,
     imageAlt:
-      'Dummy dashboard concept preview for Inventory Management System showing dark analytics panels and stock level indicators',
-    isDummyImage: true,
-    note: 'lorem__ hackathon concept preview — attach repository or confirmed stack when finalized.',
-    links: {},
-    accentStyle: 'dashboard',
+      'Collage of Ninth Floor screenshots showing the title screen, 1D campus gate movement, Roll the Ball sliding groove puzzle, and Detective Diary evidence notebook',
+    isDummyImage: false,
+    links: {
+      repo: 'https://github.com/RR-akif/DOF_GameJam',
+      demo: 'https://imminent-frog.itch.io/ninth-floor',
+      demoLabel: 'Download',
+    },
+    accentStyle: 'detective',
   },
   {
     id: 'aniblog',
@@ -64,7 +66,7 @@ export const SECONDARY_PROJECTS = [
   {
     id: 'developer-portfolio',
     index: '04',
-    title: 'Developer Portfolio',
+    title: 'Portfolio',
     description:
       'Personal portfolio showcasing technical skills and software projects, live Codeforces rating progress, and GitHub contribution activity with dark/light theming',
     technologies: ['React', 'Tailwind CSS', 'Vite'],
@@ -88,21 +90,27 @@ export const SECONDARY_PROJECTS = [
     },
   },
   {
+    id: 'haalkhata',
+    index: '07',
+    title: 'Haalkhata',
+    description:
+      'Inventory management system helping small retailers track stock levels, analyze sales patterns, and reduce both overstocking and unexpected stockouts',
+    technologies: ['HTML', 'CSS', 'JAVASCRIPT'],
+    links: {
+      repo: 'https://github.com/rumman-reza/HaalKhata',
+      demo: 'https://haal-khata-zeta.vercel.app/',
+      demoLabel: 'Live Demo',
+    },
+  },
+  {
     id: 'jumping-monster',
     index: '06',
     title: 'Jumping Monster',
     description:
-      'lorem__ game mechanics, engine details, and repository links to be added after review',
-    technologies: ['Game Dev'],
-    links: {},
-  },
-  {
-    id: 'cp-pulse',
-    index: '07',
-    title: 'cp_pulse',
-    description:
-      'lorem__ tool overview, competitive programming workflow, and repository links to be added after review',
-    technologies: ['Tooling'],
-    links: {},
+      'A 2D arcade jumper game written in C using Raylib, exploring gravity physics, obstacle collision handling, and real-time game loop mechanics',
+    technologies: ['C', 'RayLib'],
+    links: {
+      repo: 'https://github.com/mahirisavailable/JumpingMonster',
+    },
   },
 ];

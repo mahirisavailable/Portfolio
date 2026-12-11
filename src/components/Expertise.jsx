@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Binary, Cpu, Gamepad2, Terminal } from "lucide-react";
 import { PROFILE } from "../data/profile";
 
@@ -18,7 +18,7 @@ export default function Expertise() {
       className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -38,7 +38,7 @@ export default function Expertise() {
             {PROFILE.expertise.map((item, idx) => {
               const Icon = ICONS[item.number] || Terminal;
               return (
-                <motion.article
+                <m.article
                   key={item.number}
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -75,11 +75,11 @@ export default function Expertise() {
                       className="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)] transition-colors duration-200 group-hover:bg-[var(--accent)]"
                     />
                   </div>
-                </motion.article>
+                </m.article>
               );
             })}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

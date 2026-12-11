@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import ThemeToggle from './ThemeToggle';
@@ -88,7 +88,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
                   >
                     {item.label}
                     {isActive && (
-                      <motion.span
+                      <m.span
                         layoutId="nav-active-indicator"
                         transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                         className="absolute right-3.5 bottom-0.5 left-3.5 h-[2px] bg-[var(--accent)]"
@@ -123,7 +123,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
       {/* Mobile Dropdown Menu (absolute overlay so toggling never shifts sticky header height) */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="mobile-nav-menu"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -155,7 +155,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
                 );
               })}
             </ul>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

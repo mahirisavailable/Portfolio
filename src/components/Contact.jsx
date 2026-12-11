@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { PROFILE } from "../data/profile";
+import BrandIcon from "./BrandIcon";
 
 export default function Contact() {
   const prefersReducedMotion = useReducedMotion();
@@ -24,7 +25,7 @@ export default function Contact() {
       className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -93,8 +94,12 @@ export default function Contact() {
                         className="group flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[var(--bg-elevated)]"
                       >
                         <div>
-                          <span className="block text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-ink)]">
-                            {social.name}
+                          <span className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-ink)]">
+                            <BrandIcon
+                              name={social.name}
+                              className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent-ink)]"
+                            />
+                            <span>{social.name}</span>
                           </span>
                           <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
                             {social.handle}
@@ -108,7 +113,7 @@ export default function Contact() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

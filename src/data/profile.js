@@ -73,7 +73,7 @@ export const PROFILE = {
     },
     {
       category: "Technologies",
-      items: ["VSCode", "Unity", "Antigravity"],
+      items: ["VSCode", "Vercel", "Unity", "Antigravity"],
     },
     {
       category: "Focus Areas",

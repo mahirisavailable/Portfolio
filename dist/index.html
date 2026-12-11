@@ -50,11 +50,15 @@
           document.documentElement.classList.remove('dark', 'light');
           document.documentElement.classList.add(theme);
           document.documentElement.dataset.theme = theme;
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute('content', theme === 'dark' ? '#0B0D0B' : '#F4F5F0');
+          }
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-BMj-LBe5.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CIqlGmov.css">
+    <script type="module" crossorigin src="/assets/index-Cy1H8DYh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DbgIGQJQ.css">
   </head>
   <body>
     <div id="root"></div>

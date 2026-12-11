@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, AnimatePresence } from 'framer-motion';
+import { m, useMotionValue, useReducedMotion, AnimatePresence } from 'framer-motion';
 
 export default function CustomCursor() {
   const prefersReducedMotion = useReducedMotion();
@@ -95,7 +95,7 @@ export default function CustomCursor() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[100]">
-      <motion.div
+      <m.div
         style={{
           x: cursorX,
           y: cursorY,
@@ -108,7 +108,7 @@ export default function CustomCursor() {
       >
         <AnimatePresence initial={false}>
           {cursorMode === 'link' ? (
-            <motion.svg
+            <m.svg
               key="link"
               width="27"
               height="27"
@@ -128,9 +128,9 @@ export default function CustomCursor() {
               />
               {/* Target dot */}
               <circle cx="18" cy="18" r="2.4" fill="currentColor" />
-            </motion.svg>
+            </m.svg>
           ) : (
-            <motion.svg
+            <m.svg
               key="default"
               width="25"
               height="25"
@@ -151,10 +151,10 @@ export default function CustomCursor() {
               <line x1="23.5" y1="18" x2="33.5" y2="18" stroke="currentColor" strokeWidth="1.5" />
               {/* Center precision dot */}
               <circle cx="18" cy="18" r="1.9" fill="currentColor" />
-            </motion.svg>
+            </m.svg>
           )}
         </AnimatePresence>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

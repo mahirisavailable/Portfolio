@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -8,19 +9,38 @@ import CompetitiveProgramming from './components/CompetitiveProgramming';
 import GitHubActivity from './components/GitHubActivity';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import CustomCursor from './components/CustomCursor';
 import { useTheme } from './hooks/useTheme';
 import { useActiveSection } from './hooks/useActiveSection';
 
-const TRACKED_SECTIONS = ['hero', 'about', 'projects', 'cp', 'contact'];
+const CustomCursor = lazy(() => import('./components/CustomCursor'));
+
+const TRACKED_SECTIONS = [
+  'hero',
+  'about',
+  'expertise',
+  'stack',
+  'projects',
+  'cp',
+  'github',
+  'contact',
+];
+
+const NAV_SECTION_MAP = {
+  expertise: 'about',
+  stack: 'about',
+  github: 'cp',
+};
 
 export default function App() {
   const { theme, toggleTheme } = useTheme();
-  const activeSection = useActiveSection(TRACKED_SECTIONS);
+  const rawActiveSection = useActiveSection(TRACKED_SECTIONS);
+  const activeSection = NAV_SECTION_MAP[rawActiveSection] || rawActiveSection;
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased">
-      <CustomCursor />
+      <Suspense fallback={null}>
+        <CustomCursor />
+      </Suspense>
 
       <a
         href="#main-content"

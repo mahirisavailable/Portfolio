@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState, useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { AlertCircle, ArrowUpRight, Github, RefreshCw } from "lucide-react";
+import { m, useReducedMotion } from "framer-motion";
+import { AlertCircle, ArrowUpRight, RefreshCw } from "lucide-react";
 import { PROFILE } from "../data/profile";
 import { fetchGitHubActivity } from "../services/codeforces";
+import BrandIcon from "./BrandIcon";
 
 const LEVEL_COLORS = [
   "var(--heatmap-0)",
@@ -76,6 +77,37 @@ function groupIntoWeeks(contributions) {
   return weeks;
 }
 
+function computeStreaks(contributions) {
+  if (!Array.isArray(contributions) || contributions.length === 0) {
+    return { current: 0, longest: 0 };
+  }
+
+  let longest = 0;
+  let run = 0;
+  for (const day of contributions) {
+    if ((day?.count || 0) > 0) {
+      run += 1;
+      if (run > longest) longest = run;
+    } else {
+      run = 0;
+    }
+  }
+
+  // Allow today to still be 0 without breaking an ongoing streak from yesterday
+  let idx = contributions.length - 1;
+  if (idx >= 0 && (contributions[idx]?.count || 0) === 0) {
+    idx -= 1;
+  }
+
+  let current = 0;
+  while (idx >= 0 && (contributions[idx]?.count || 0) > 0) {
+    current += 1;
+    idx -= 1;
+  }
+
+  return { current, longest };
+}
+
 export default function GitHubActivity() {
   const prefersReducedMotion = useReducedMotion();
   const [state, setState] = useState({
@@ -85,10 +117,12 @@ export default function GitHubActivity() {
   });
   const [hoveredDay, setHoveredDay] = useState(null);
 
-  const loadGitHub = useCallback(async () => {
+  const loadGitHub = useCallback(async (forceRefresh = false) => {
     setState({ loading: true, data: null, error: null });
     try {
-      const data = await fetchGitHubActivity(PROFILE.handles.github);
+      const data = await fetchGitHubActivity(PROFILE.handles.github, {
+        forceRefresh,
+      });
       setState({ loading: false, data, error: null });
     } catch (err) {
       setState({
@@ -100,7 +134,7 @@ export default function GitHubActivity() {
   }, []);
 
   useEffect(() => {
-    loadGitHub();
+    loadGitHub(false);
   }, [loadGitHub]);
 
   const weeks = useMemo(
@@ -110,13 +144,18 @@ export default function GitHubActivity() {
 
   const monthLabels = useMemo(() => getWeekMonthLabels(weeks), [weeks]);
 
+  const streaks = useMemo(
+    () => computeStreaks(state.data?.contributions),
+    [state.data?.contributions],
+  );
+
   return (
     <section
       id="github"
       className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -147,7 +186,10 @@ export default function GitHubActivity() {
               rel="noopener noreferrer"
               className="inline-flex w-fit items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
             >
-              <Github className="h-4 w-4" />
+              <BrandIcon
+                name="GitHub"
+                className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
+              />
               <span>View GitHub Profile</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -156,10 +198,10 @@ export default function GitHubActivity() {
           <div className="border border-[var(--border)] bg-[var(--bg-card)] p-5 sm:p-8">
             {/* Top Header Row */}
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
-              <div className="flex flex-wrap items-center gap-5 font-mono-tech text-xs">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono-tech text-xs">
                 {state.data ? (
                   <>
-                    <span className="text-[var(--text-primary)]">
+                    <span className="text-[var(--text-secondary)]">
                       <strong className="font-semibold text-[var(--accent-ink)]">
                         {state.data.totalLastYear}
                       </strong>{" "}
@@ -167,9 +209,24 @@ export default function GitHubActivity() {
                     </span>
                     {typeof state.data.publicRepos === "number" && (
                       <span className="text-[var(--text-secondary)]">
-                        {state.data.publicRepos} public repositories
+                        <strong className="font-semibold text-[var(--text-primary)]">
+                          {state.data.publicRepos}
+                        </strong>{" "}
+                        public repositories
                       </span>
                     )}
+                    <span className="text-[var(--text-secondary)]">
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        {streaks.current}d
+                      </strong>{" "}
+                      current streak
+                    </span>
+                    <span className="text-[var(--text-secondary)]">
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        {streaks.longest}d
+                      </strong>{" "}
+                      longest streak
+                    </span>
                   </>
                 ) : (
                   <span className="text-[var(--text-muted)]">
@@ -226,7 +283,7 @@ export default function GitHubActivity() {
                   <div className="flex items-center gap-2.5">
                     <button
                       type="button"
-                      onClick={loadGitHub}
+                      onClick={() => loadGitHub(true)}
                       className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-3 py-2 font-mono-tech text-xs text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
@@ -324,7 +381,7 @@ export default function GitHubActivity() {
               </>
             )}
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

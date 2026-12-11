@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
@@ -57,7 +57,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 pt-16 pb-12 sm:px-6 lg:px-8">
         <div className="max-w-4xl">
           {/* Eyebrow Label */}
-          <motion.div
+          <m.div
             {...fadeUp(0.05)}
             className="mb-8 flex flex-wrap items-center gap-3 sm:gap-4"
           >
@@ -65,10 +65,10 @@ export default function Hero() {
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
               {PROFILE.heroLabel}
             </span>
-          </motion.div>
+          </m.div>
 
           {/* Editorial Display Heading */}
-          <motion.h1
+          <m.h1
             {...fadeUp(0.12)}
             className="font-display text-4xl leading-[1.02] font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-6xl md:text-7xl lg:text-[5.25rem]"
           >
@@ -76,18 +76,18 @@ export default function Hero() {
             <span className="mt-1 block text-[var(--accent-ink)]">
               {PROFILE.heroHeadlineLine2}
             </span>
-          </motion.h1>
+          </m.h1>
 
           {/* Introduction */}
-          <motion.p
+          <m.p
             {...fadeUp(0.2)}
             className="mt-7 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg md:text-xl"
           >
             {PROFILE.heroIntro}
-          </motion.p>
+          </m.p>
 
           {/* Primary & Secondary CTAs */}
-          <motion.div
+          <m.div
             {...fadeUp(0.28)}
             className="mt-10 flex flex-wrap items-center gap-3.5 sm:gap-4"
           >
@@ -105,7 +105,7 @@ export default function Hero() {
             >
               <span>Get In Touch</span>
             </a>
-          </motion.div>
+          </m.div>
         </div>
       </div>
 
