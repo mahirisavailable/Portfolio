@@ -193,7 +193,7 @@ export default function Projects() {
                           href={project.links.demo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 bg-[var(--accent)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
+                          className="inline-flex items-center gap-2 border border-transparent bg-[var(--accent)] px-4 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
                         >
                           <span>{project.links.demoLabel || "Live Demo"}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />

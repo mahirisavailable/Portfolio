@@ -32,6 +32,9 @@ export default function Expertise() {
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Where I spend my time
           </h2>
+          <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
+            From optimizing time complexity on online judges to shipping playable prototypes.
+          </p>
 
           {/* 2x2 Hairline Editorial Grid */}
           <div className="mt-10 grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">

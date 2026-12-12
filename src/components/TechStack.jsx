@@ -22,7 +22,7 @@ export default function TechStack() {
           </div>
 
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-            Tools I work with
+            What powers the builds
           </h2>
 
           <div className="mt-10 divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--bg-card)]">

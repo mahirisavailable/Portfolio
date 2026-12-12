@@ -51,7 +51,7 @@ export default function Contact() {
               <div className="mt-9 flex flex-wrap items-center gap-3.5">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="group inline-flex items-center gap-2.5 bg-[var(--accent)] px-7 py-4 font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-on-fill)] uppercase transition-colors hover:bg-[var(--accent-hover)]"
+                  className="group inline-flex items-center gap-2.5 border border-transparent bg-[var(--accent)] px-7 py-4 font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-on-fill)] uppercase transition-colors hover:bg-[var(--accent-hover)]"
                 >
                   <Mail className="h-4 w-4" />
                   <span>Let&apos;s Talk</span>

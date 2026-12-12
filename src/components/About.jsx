@@ -24,6 +24,9 @@ export default function About() {
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             A little about me
           </h2>
+          <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
+            Balancing university coursework, competitive programming, and hands-on side projects.
+          </p>
 
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Narrative */}

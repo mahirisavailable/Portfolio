@@ -113,7 +113,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-9 w-9 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
+            className="inline-flex h-9 w-9 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>

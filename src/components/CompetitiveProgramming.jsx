@@ -9,7 +9,7 @@ const RatingProgressChart = lazy(() => import("./RatingProgressChart"));
 
 function StatCell({ label, value, highlight = false, capitalizeValue = true }) {
   return (
-    <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-4">
+    <div className="min-w-0 border border-[var(--border)] bg-[var(--bg-secondary)] p-3.5 sm:p-4">
       <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
         {label}
       </dt>
@@ -113,7 +113,7 @@ export default function CompetitiveProgramming() {
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-                Beyond the editor
+                Algorithms under the clock
               </h2>
               <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
                 Tracking ratings, practice milestones, and algorithmic progress
@@ -121,18 +121,18 @@ export default function CompetitiveProgramming() {
             </div>
           </div>
 
-          {/* Primary Codeforces Profile Panel */}
-          <article className="flex flex-col justify-between border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
+          {/* Primary Codeforces Profile & Rating Graph Panel */}
+          <article className="flex min-w-0 flex-col justify-between border border-[var(--border)] bg-[var(--bg-card)] p-5 sm:p-8">
             <div>
-              <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
-                <div>
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-5 sm:gap-4">
+                <div className="min-w-0">
                   <span className="font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
                     Primary Judge
                   </span>
-                  <h3 className="mt-1 flex items-center gap-2.5 font-display text-2xl font-bold text-[var(--text-primary)]">
+                  <h3 className="mt-1 flex items-center gap-2 font-display text-xl font-bold text-[var(--text-primary)] sm:gap-2.5 sm:text-2xl">
                     <BrandIcon
                       name="Codeforces"
-                      className="h-6 w-6 shrink-0 text-[var(--text-secondary)]"
+                      className="h-5 w-5 shrink-0 text-[var(--text-secondary)] sm:h-6 sm:w-6"
                     />
                     <span>Codeforces</span>
                   </h3>
@@ -148,7 +148,7 @@ export default function CompetitiveProgramming() {
                   href={`https://codeforces.com/profile/${PROFILE.handles.codeforces}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                  className="inline-flex shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
                 >
                   <span>Profile</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -173,7 +173,7 @@ export default function CompetitiveProgramming() {
                           <button
                             type="button"
                             onClick={loadCodeforces}
-                            className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                            className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
                           >
                             <RefreshCw className="h-3 w-3" />
                             <span>Retry</span>
@@ -182,7 +182,7 @@ export default function CompetitiveProgramming() {
                             href={`https://codeforces.com/profile/${PROFILE.handles.codeforces}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 bg-[var(--accent)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)]"
+                            className="inline-flex items-center gap-1.5 border border-transparent bg-[var(--accent)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
                           >
                             <span>Open Codeforces Profile</span>
                             <ArrowUpRight className="h-3 w-3" />
@@ -232,32 +232,33 @@ export default function CompetitiveProgramming() {
                   </dl>
                 )}
               </div>
+              {/* Codeforces Rating Progress Graph */}
+              {!cfState.error && (
+                <Suspense
+                  fallback={
+                    <div className="mt-7 border-t border-[var(--border)] pt-6">
+                      <div className="h-56 animate-pulse border border-[var(--border)] bg-[var(--bg-secondary)]" />
+                    </div>
+                  }
+                >
+                  <RatingProgressChart
+                    history={cfState.data?.ratingHistory}
+                    loading={cfState.loading}
+                    error={cfState.error}
+                    handle={PROFILE.handles.codeforces}
+                  />
+                </Suspense>
+              )}
             </div>
 
-            <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4 font-mono-tech text-[11px] text-[var(--text-muted)]">
+            <div className="mt-6 flex items-center justify-between gap-2 border-t border-[var(--border)] pt-4 font-mono-tech text-[11px] text-[var(--text-muted)]">
               <span>Source: codeforces.com/api</span>
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex shrink-0 items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 Public API
               </span>
             </div>
           </article>
-
-          {/* Codeforces Rating Progress Graph */}
-          <Suspense
-            fallback={
-              <article className="mt-6 border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
-                <div className="h-56 animate-pulse border border-[var(--border)] bg-[var(--bg-secondary)]" />
-              </article>
-            }
-          >
-            <RatingProgressChart
-              history={cfState.data?.ratingHistory}
-              loading={cfState.loading}
-              error={cfState.error}
-              handle={PROFILE.handles.codeforces}
-            />
-          </Suspense>
 
           {/* Contest Milestones */}
           <div className="mt-10">

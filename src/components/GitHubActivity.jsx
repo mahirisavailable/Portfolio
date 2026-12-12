@@ -169,10 +169,10 @@ export default function GitHubActivity() {
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-                Consistency matters
+                Open-source rhythm
               </h2>
               <p className="mt-3 text-sm text-[var(--text-secondary)] sm:text-base">
-                Public commit and contribution history for{" "}
+                Tracking daily coding habits and repository activity on{" "}
                 <span className="font-mono-tech text-[var(--text-primary)]">
                   @{PROFILE.handles.github}
                 </span>
@@ -284,7 +284,7 @@ export default function GitHubActivity() {
                     <button
                       type="button"
                       onClick={() => loadGitHub(true)}
-                      className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] px-3 py-2 font-mono-tech text-xs text-[var(--text-primary)] hover:border-[var(--accent-ink)]"
+                      className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       <span>Retry</span>
@@ -293,7 +293,7 @@ export default function GitHubActivity() {
                       href={`https://github.com/${PROFILE.handles.github}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-[var(--accent)] px-3.5 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)]"
+                      className="inline-flex items-center gap-1.5 border border-transparent bg-[var(--accent)] px-3.5 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
                     >
                       <span>Open GitHub</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

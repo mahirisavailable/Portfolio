@@ -1,22 +1,36 @@
+import { m, useReducedMotion } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
 
 export default function ThemeToggle({ theme, onToggle }) {
   const isDark = theme === 'dark';
+  const prefersReducedMotion = useReducedMotion();
 
   return (
     <button
       type="button"
+      role="switch"
       onClick={onToggle}
+      aria-checked={!isDark}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
-      aria-pressed={!isDark}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-      className="group inline-flex h-9 w-9 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--text-primary)]"
+      className="group relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-1 transition-colors hover:border-[var(--accent-ink)]"
     >
-      {isDark ? (
-        <Sun className="h-4 w-4 transition-transform duration-200 group-hover:rotate-45" />
-      ) : (
-        <Moon className="h-4 w-4 transition-transform duration-200 group-hover:-rotate-12" />
-      )}
+      <m.span
+        initial={false}
+        animate={{ x: isDark ? 0 : 26 }}
+        transition={
+          prefersReducedMotion
+            ? { duration: 0 }
+            : { type: 'spring', stiffness: 420, damping: 28 }
+        }
+        className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-on-fill)]"
+      >
+        {isDark ? (
+          <Moon className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <Sun className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+      </m.span>
     </button>
   );
 }

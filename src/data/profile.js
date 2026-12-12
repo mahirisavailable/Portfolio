@@ -6,10 +6,10 @@ export const PROFILE = {
   universityShort: "BUET",
   locationLabel: "Dhaka, Bangladesh",
   heroLabel: "COMPUTER SCIENCE STUDENT · BUET",
-  heroHeadlineLine1: "Building things.",
-  heroHeadlineLine2: "Solving problems.",
+  heroHeadlineLine1: "Turning curiosity",
+  heroHeadlineLine2: "into working code.",
   heroIntro:
-    "I'm Mahir, a programmer interested in algorithms, systems, and building things that solve problems.",
+    "Hi! I'm Mahir, studying CSE at BUET while exploring competitive programming and building projects like games and web apps.",
   aboutIntro:
     "I'm a Computer Science student and a passionate programmer with a deep love for problem-solving and competitive programming. I enjoy building projects and games to learn systems and algorithms, and I continuously focus on improving my skills in data structures, algorithms, and low-level programming.",
   aboutNarrative:

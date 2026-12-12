@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { TrendingUp } from 'lucide-react';
 
 const VIEW_W = 880;
 const VIEW_H = 260;
@@ -83,23 +82,17 @@ export default function RatingProgressChart({ history, loading, error, handle })
       : chart?.latestPoint || null;
 
   return (
-    <article className="mt-6 border border-[var(--border)] bg-[var(--bg-card)] p-6 sm:p-8">
-      <div className="border-b border-[var(--border)] pb-5">
-        <div className="flex items-center gap-2 font-mono-tech text-[11px] tracking-widest text-[var(--accent-ink)] uppercase">
-          <TrendingUp className="h-3.5 w-3.5" />
-          <span>Rating Progression</span>
-        </div>
-        <h3 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
-          Codeforces Contest History
-        </h3>
-      </div>
+    <div className="mt-7 border-t border-[var(--border)] pt-6">
+      <h4 className="font-display text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-xl">
+        Rating Trajectory
+      </h4>
 
       {/* Loading Skeleton */}
       {loading && (
         <div
           aria-busy="true"
           aria-label="Loading Codeforces rating graph"
-          className="mt-6 flex h-56 animate-pulse items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)]"
+          className="mt-4 flex h-56 animate-pulse items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)]"
         >
           <span className="font-mono-tech text-xs text-[var(--text-muted)]">
             Loading contest rating history...
@@ -109,7 +102,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
 
       {/* Error / Empty Fallback */}
       {!loading && (error || !chart) && (
-        <div className="mt-6 border border-[var(--border)] bg-[var(--bg-secondary)] p-6 text-center">
+        <div className="mt-4 border border-[var(--border)] bg-[var(--bg-secondary)] p-6 text-center">
           <p className="font-mono-tech text-xs text-[var(--text-secondary)]">
             {error
               ? 'Contest rating history could not be loaded right now.'
@@ -120,7 +113,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
 
       {/* Interactive Chart */}
       {!loading && !error && chart && (
-        <div className="mt-6">
+        <div className="mt-4">
           {/* Active Contest Telemetry Bar */}
           {inspected && (
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-2.5 font-mono-tech text-xs">
@@ -283,6 +276,6 @@ export default function RatingProgressChart({ history, loading, error, handle })
           </div>
         </div>
       )}
-    </article>
+    </div>
   );
 }
