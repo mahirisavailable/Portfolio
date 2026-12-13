@@ -3,6 +3,7 @@ import { m, useReducedMotion } from "framer-motion";
 import { AlertCircle, ArrowUpRight, RefreshCw } from "lucide-react";
 import { PROFILE } from "../data/profile";
 import { fetchGitHubActivity } from "../services/codeforces";
+import { formatDate } from "../utils/formatDate";
 import BrandIcon from "./BrandIcon";
 
 const LEVEL_COLORS = [
@@ -30,19 +31,25 @@ const MONTH_NAMES = [
 
 function getWeekMonthLabels(weeks) {
   const labels = new Array(weeks.length).fill("");
-  let lastMonth = -1;
   let lastLabeledIdx = -4;
 
   for (let i = 0; i < weeks.length; i++) {
-    const firstDay = weeks[i].find(Boolean);
-    if (!firstDay) continue;
-    const month = Number(firstDay.date.slice(5, 7)) - 1;
-    if (month !== lastMonth) {
-      if (i - lastLabeledIdx >= 3) {
-        labels[i] = MONTH_NAMES[month] || "";
-        lastLabeledIdx = i;
-      }
-      lastMonth = month;
+    const days = weeks[i].filter(Boolean);
+    if (days.length === 0) continue;
+
+    // Anchor month labels to the week containing the 1st of the month (or early week 0)
+    const firstOfMonth = days.find((d) => d.date.slice(8, 10) === "01");
+    const targetDay =
+      firstOfMonth ||
+      (i === 0 && Number(days[0].date.slice(8, 10)) <= 7 ? days[0] : null);
+
+    if (!targetDay) continue;
+
+    const month = Number(targetDay.date.slice(5, 7)) - 1;
+    const isNearRightEdge = weeks.length - i < 2;
+    if (!isNearRightEdge && i - lastLabeledIdx >= 3) {
+      labels[i] = MONTH_NAMES[month] || "";
+      lastLabeledIdx = i;
     }
   }
   return labels;
@@ -75,37 +82,6 @@ function groupIntoWeeks(contributions) {
   }
 
   return weeks;
-}
-
-function computeStreaks(contributions) {
-  if (!Array.isArray(contributions) || contributions.length === 0) {
-    return { current: 0, longest: 0 };
-  }
-
-  let longest = 0;
-  let run = 0;
-  for (const day of contributions) {
-    if ((day?.count || 0) > 0) {
-      run += 1;
-      if (run > longest) longest = run;
-    } else {
-      run = 0;
-    }
-  }
-
-  // Allow today to still be 0 without breaking an ongoing streak from yesterday
-  let idx = contributions.length - 1;
-  if (idx >= 0 && (contributions[idx]?.count || 0) === 0) {
-    idx -= 1;
-  }
-
-  let current = 0;
-  while (idx >= 0 && (contributions[idx]?.count || 0) > 0) {
-    current += 1;
-    idx -= 1;
-  }
-
-  return { current, longest };
 }
 
 export default function GitHubActivity() {
@@ -144,11 +120,6 @@ export default function GitHubActivity() {
 
   const monthLabels = useMemo(() => getWeekMonthLabels(weeks), [weeks]);
 
-  const streaks = useMemo(
-    () => computeStreaks(state.data?.contributions),
-    [state.data?.contributions],
-  );
-
   return (
     <section
       id="github"
@@ -184,11 +155,11 @@ export default function GitHubActivity() {
               href={`https://github.com/${PROFILE.handles.github}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+              className="group inline-flex w-fit items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
             >
               <BrandIcon
                 name="GitHub"
-                className="h-4 w-4 shrink-0 text-[var(--text-secondary)]"
+                className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent-ink)]"
               />
               <span>View GitHub Profile</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -197,57 +168,33 @@ export default function GitHubActivity() {
 
           <div className="border border-[var(--border)] bg-[var(--bg-card)] p-5 sm:p-8">
             {/* Top Header Row */}
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono-tech text-xs">
-                {state.data ? (
-                  <>
-                    <span className="text-[var(--text-secondary)]">
-                      <strong className="font-semibold text-[var(--accent-ink)]">
-                        {state.data.totalLastYear}
-                      </strong>{" "}
-                      contributions in the last year
-                    </span>
-                    {typeof state.data.publicRepos === "number" && (
-                      <span className="text-[var(--text-secondary)]">
-                        <strong className="font-semibold text-[var(--text-primary)]">
-                          {state.data.publicRepos}
-                        </strong>{" "}
-                        public repositories
-                      </span>
-                    )}
-                    <span className="text-[var(--text-secondary)]">
-                      <strong className="font-semibold text-[var(--text-primary)]">
-                        {streaks.current}d
-                      </strong>{" "}
-                      current streak
-                    </span>
-                    <span className="text-[var(--text-secondary)]">
-                      <strong className="font-semibold text-[var(--text-primary)]">
-                        {streaks.longest}d
-                      </strong>{" "}
-                      longest streak
-                    </span>
-                  </>
-                ) : (
-                  <span className="text-[var(--text-muted)]">
-                    GitHub Contribution Matrix
-                  </span>
-                )}
-              </div>
-
-              <div className="font-mono-tech text-[11px] text-[var(--text-secondary)]">
-                {hoveredDay ? (
-                  <span>
-                    <strong className="text-[var(--accent-ink)]">
-                      {hoveredDay.count}
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-2 font-mono-tech text-xs">
+              {state.data ? (
+                <>
+                  <span className="text-[var(--text-secondary)]">
+                    <strong className="font-semibold text-[var(--accent-ink)]">
+                      {state.data.totalLastYear}
                     </strong>{" "}
-                    {hoveredDay.count === 1 ? "contribution" : "contributions"}{" "}
-                    on {hoveredDay.date}
+                    {state.data.totalLastYear === 1
+                      ? "contribution"
+                      : "contributions"}
                   </span>
-                ) : (
-                  <span>Hover a cell to inspect date</span>
-                )}
-              </div>
+                  {typeof state.data.publicRepos === "number" && (
+                    <span className="text-[var(--text-secondary)]">
+                      <strong className="font-semibold text-[var(--text-primary)]">
+                        {state.data.publicRepos}
+                      </strong>{" "}
+                      {state.data.publicRepos === 1
+                        ? "public repo"
+                        : "public repos"}
+                    </span>
+                  )}
+                </>
+              ) : (
+                <span className="text-[var(--text-muted)]">
+                  GitHub Contribution Matrix
+                </span>
+              )}
             </div>
 
             {/* Loading State */}
@@ -306,65 +253,81 @@ export default function GitHubActivity() {
             {/* Contribution Grid */}
             {!state.loading && state.data && weeks.length > 0 && (
               <>
-                <div className="overflow-x-auto pb-2">
-                  {/* Month Labels */}
-                  <div
-                    aria-hidden="true"
-                    className="mb-2 inline-flex min-w-full justify-between gap-[3px]"
-                  >
-                    {monthLabels.map((label, idx) => (
-                      <span
-                        key={idx}
-                        className="w-3 overflow-visible font-mono-tech text-[10px] leading-none whitespace-nowrap text-[var(--text-muted)]"
-                      >
-                        {label}
-                      </span>
-                    ))}
-                  </div>
+                <div className="border border-[var(--border)] bg-[var(--bg-secondary)] p-3.5 sm:p-5">
+                  <div className="overflow-x-auto pb-1">
+                    <div
+                      role="region"
+                      aria-label={`GitHub contribution heatmap for ${PROFILE.handles.github} showing ${state.data.totalLastYear} contributions over the last year`}
+                      style={{
+                        gridTemplateColumns: `repeat(${weeks.length}, minmax(11px, 1fr))`,
+                      }}
+                      className="grid w-max min-w-full gap-[3px] py-0.5 sm:gap-1"
+                    >
+                      {weeks.map((week, wIdx) => (
+                        <div key={wIdx} className="flex min-w-0 flex-col gap-[3px] sm:gap-1">
+                          <div
+                            aria-hidden="true"
+                            className="relative mb-1 h-3.5 overflow-visible"
+                          >
+                            {monthLabels[wIdx] && (
+                              <span className="absolute top-0 left-0 font-mono-tech text-[10px] leading-none whitespace-nowrap text-[var(--text-muted)]">
+                                {monthLabels[wIdx]}
+                              </span>
+                            )}
+                          </div>
 
-                  <div
-                    role="img"
-                    aria-label={`GitHub contribution heatmap for ${PROFILE.handles.github} showing ${state.data.totalLastYear} contributions over the last year`}
-                    className="inline-flex min-w-full justify-between gap-[3px]"
-                  >
-                    {weeks.map((week, wIdx) => (
-                      <div key={wIdx} className="flex flex-col gap-[3px]">
-                        {week.map((day, dIdx) => {
-                          if (!day) {
+                          {week.map((day, dIdx) => {
+                            if (!day) {
+                              return (
+                                <span
+                                  key={`empty-${wIdx}-${dIdx}`}
+                                  className="aspect-square w-full bg-transparent"
+                                  aria-hidden="true"
+                                />
+                              );
+                            }
+
+                            const level = Math.min(
+                              4,
+                              Math.max(0, day.level || 0),
+                            );
                             return (
-                              <span
-                                key={`empty-${wIdx}-${dIdx}`}
-                                className="h-3 w-3 bg-transparent"
-                                aria-hidden="true"
+                              <button
+                                key={day.date}
+                                type="button"
+                                onMouseEnter={() => setHoveredDay(day)}
+                                onFocus={() => setHoveredDay(day)}
+                                onMouseLeave={() => setHoveredDay(null)}
+                                aria-label={`${day.count} contributions on ${formatDate(day.date)}`}
+                                style={{ backgroundColor: LEVEL_COLORS[level] }}
+                                className="aspect-square w-full rounded-[2px] border border-black/15 transition-transform hover:scale-125 focus-visible:scale-125"
                               />
                             );
-                          }
-
-                          const level = Math.min(
-                            4,
-                            Math.max(0, day.level || 0),
-                          );
-                          return (
-                            <button
-                              key={day.date}
-                              type="button"
-                              onMouseEnter={() => setHoveredDay(day)}
-                              onFocus={() => setHoveredDay(day)}
-                              onMouseLeave={() => setHoveredDay(null)}
-                              aria-label={`${day.count} contributions on ${day.date}`}
-                              style={{ backgroundColor: LEVEL_COLORS[level] }}
-                              className="h-3 w-3 rounded-[2px] border border-black/10 transition-transform hover:scale-125 focus-visible:scale-125"
-                            />
-                          );
-                        })}
-                      </div>
-                    ))}
+                          })}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
-                {/* Legend */}
-                <div className="mt-4 flex items-center justify-between font-mono-tech text-[11px] text-[var(--text-muted)]">
-                  <span>Past 12 months</span>
+                {/* Footer: Hover Inspector (Left) & Legend (Right) */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11px] text-[var(--text-muted)]">
+                  <div className="text-[var(--text-secondary)]">
+                    {hoveredDay ? (
+                      <span>
+                        <strong className="text-[var(--accent-ink)]">
+                          {hoveredDay.count}
+                        </strong>{" "}
+                        {hoveredDay.count === 1
+                          ? "contribution"
+                          : "contributions"}{" "}
+                        on {formatDate(hoveredDay.date)}
+                      </span>
+                    ) : (
+                      <span>Hover a cell to inspect date</span>
+                    )}
+                  </div>
+
                   <div className="flex items-center gap-1.5">
                     <span>Less</span>
                     {LEVEL_COLORS.map((color, idx) => (
@@ -372,7 +335,7 @@ export default function GitHubActivity() {
                         key={idx}
                         aria-hidden="true"
                         style={{ backgroundColor: color }}
-                        className="inline-block h-3 w-3 rounded-[2px]"
+                        className="inline-block h-3 w-3 rounded-[2px] border border-black/15"
                       />
                     ))}
                     <span>More</span>

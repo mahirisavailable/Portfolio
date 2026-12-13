@@ -28,8 +28,8 @@ export const PROFILE = {
       value: "Competitive Programming, Project Development",
     },
     {
-      label: "Current mindset",
-      value: "Learning by building",
+      label: "Open to",
+      value: "Hackathons, Game Jams & Collabs",
     },
   ],
   expertise: [

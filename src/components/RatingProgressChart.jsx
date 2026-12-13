@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { formatDate } from '../utils/formatDate';
 
 const VIEW_W = 880;
 const VIEW_H = 260;
@@ -125,7 +126,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
               </div>
 
               <div className="flex flex-wrap items-center gap-4 text-[11px]">
-                <span className="text-[var(--text-muted)]">{inspected.date}</span>
+                <span className="text-[var(--text-muted)]">{formatDate(inspected.date)}</span>
                 {typeof inspected.rank === 'number' && (
                   <span className="text-[var(--text-secondary)]">
                     Rank <strong className="text-[var(--text-primary)]">#{inspected.rank}</strong>
@@ -199,7 +200,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
                 fontSize="11"
                 fontFamily="'JetBrains Mono', monospace"
               >
-                {chart.points[0].date}
+                {formatDate(chart.points[0].date)}
               </text>
               {chart.points.length > 1 && (
                 <text
@@ -210,7 +211,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
                   fontSize="11"
                   fontFamily="'JetBrains Mono', monospace"
                 >
-                  {chart.latestPoint.date}
+                  {formatDate(chart.latestPoint.date)}
                 </text>
               )}
 
@@ -264,7 +265,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
                       tabIndex={0}
                       role="button"
                       data-cursor="interactive"
-                      aria-label={`${pt.contestName}, ${pt.date}, rating ${pt.newRating}`}
+                      aria-label={`${pt.contestName}, ${formatDate(pt.date)}, rating ${pt.newRating}`}
                       onMouseEnter={() => setActiveIndex(pt.idx)}
                       onFocus={() => setActiveIndex(pt.idx)}
                       onBlur={() => setActiveIndex(null)}

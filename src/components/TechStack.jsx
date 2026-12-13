@@ -21,7 +21,7 @@ export default function TechStack() {
             <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
             What powers the builds
           </h2>
 

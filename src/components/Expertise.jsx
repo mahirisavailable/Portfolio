@@ -25,11 +25,11 @@ export default function Expertise() {
           transition={{ duration: 0.5 }}
         >
           <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>/* WHAT I DO */</span>
+            <span>/* INTERESTS */</span>
             <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
             Where I spend my time
           </h2>
           <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">

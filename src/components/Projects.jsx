@@ -59,7 +59,7 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
         >
           <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>/* THINGS I'VE BUILT */</span>
+            <span>/* PROJECTS */</span>
             <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 

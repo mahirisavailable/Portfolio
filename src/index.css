@@ -20,7 +20,7 @@
     --border-strong: #353E33;
     --grid-line: rgba(240, 242, 235, 0.035);
     --ambient-green: rgba(114, 189, 52, 0.16);
-    --heatmap-0: #161B16;
+    --heatmap-0: #1C221C;
     --heatmap-1: #243918;
     --heatmap-2: #416D22;
     --heatmap-3: #76B732;
@@ -46,7 +46,7 @@
     --border-strong: #B6BEB0;
     --grid-line: rgba(17, 20, 17, 0.045);
     --ambient-green: rgba(70, 115, 8, 0.08);
-    --heatmap-0: #E4E8DF;
+    --heatmap-0: #DDE2D8;
     --heatmap-1: #CBE0A8;
     --heatmap-2: #9DC266;
     --heatmap-3: #6C9A2A;

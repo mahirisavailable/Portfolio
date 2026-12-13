@@ -17,11 +17,11 @@ export default function About() {
           transition={{ duration: 0.5 }}
         >
           <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
-            <span>/* ABOUT */</span>
+            <span>/* INTRO */</span>
             <span className="h-px flex-1 bg-[var(--border)]" />
           </div>
 
-          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
             A little about me
           </h2>
           <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
@@ -47,7 +47,7 @@ export default function About() {
                 </div>
                 <dl className="divide-y divide-[var(--border)]">
                   {PROFILE.aboutFacts.map((fact) => (
-                    <div key={fact.label} className="px-5 py-4">
+                    <div key={fact.label} className="px-5 py-3">
                       <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
                         {fact.label}
                       </dt>
