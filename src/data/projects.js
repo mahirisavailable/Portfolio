@@ -91,7 +91,7 @@ export const SECONDARY_PROJECTS = [
   },
   {
     id: 'haalkhata',
-    index: '07',
+    index: '06',
     title: 'Haalkhata',
     description:
       'Inventory management system helping small retailers track stock levels, analyze sales patterns, and reduce both overstocking and unexpected stockouts',
@@ -104,7 +104,7 @@ export const SECONDARY_PROJECTS = [
   },
   {
     id: 'jumping-monster',
-    index: '06',
+    index: '07',
     title: 'Jumping Monster',
     description:
       'A 2D arcade jumper game written in C using Raylib, exploring gravity physics, obstacle collision handling, and real-time game loop mechanics',
