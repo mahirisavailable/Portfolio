@@ -101,7 +101,7 @@ export default function Hero() {
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-6 py-3.5 font-mono-tech text-xs font-medium tracking-wider text-[var(--text-primary)] uppercase transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+              className="hover-glow-btn inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-6 py-3.5 font-mono-tech text-xs font-medium tracking-wider text-[var(--text-primary)] uppercase"
             >
               <span>Get In Touch</span>
             </a>

@@ -99,6 +99,32 @@
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
+.hover-glow-block {
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.hover-glow-block:hover {
+  z-index: 10;
+  background-color: color-mix(in srgb, var(--accent) 8%, var(--bg-card));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 45%, transparent),
+    inset 0 0 24px var(--accent-soft),
+    0 0 20px -2px var(--accent-soft);
+}
+
+.hover-glow-btn {
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-glow-btn:hover {
+  border-color: var(--accent-ink);
+  background-color: color-mix(in srgb, var(--accent) 9%, var(--bg-card));
+  color: var(--accent-ink);
+  box-shadow:
+    inset 0 0 16px var(--accent-soft),
+    0 0 18px -2px var(--accent-soft);
+}
+
 /* Subtle architectural grid inspired by technical editorial surfaces */
 .bg-editorial-grid {
   background-image:

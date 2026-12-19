@@ -178,7 +178,7 @@ export default function Projects() {
                           href={project.links.repo}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/repo inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                          className="hover-glow-btn group/repo inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)]"
                         >
                           <BrandIcon
                             name="GitHub"
@@ -333,7 +333,7 @@ export default function Projects() {
                   type="button"
                   onClick={() => setPreviewProject(null)}
                   aria-label="Close preview"
-                  className="inline-flex h-8 w-8 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--text-primary)]"
+                  className="hover-glow-btn inline-flex h-8 w-8 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]"
                 >
                   <X className="h-4 w-4" />
                 </button>

@@ -61,7 +61,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-4 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                  className="hover-glow-btn inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-4 font-mono-tech text-xs text-[var(--text-primary)]"
                 >
                   {copied ? (
                     <>
@@ -91,21 +91,21 @@ export default function Contact() {
                         href={social.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group flex items-center justify-between px-5 py-3.5 transition-colors hover:bg-[var(--bg-elevated)]"
+                        className="hover-glow-block group relative flex items-center justify-between px-5 py-3.5"
                       >
                         <div>
-                          <span className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-ink)]">
+                          <span className="flex items-center gap-2 text-sm font-medium text-[var(--text-primary)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]">
                             <BrandIcon
                               name={social.name}
-                              className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent-ink)]"
+                              className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]"
                             />
                             <span>{social.name}</span>
                           </span>
-                          <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
+                          <span className="font-mono-tech text-[11px] text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]/85">
                             {social.handle}
                           </span>
                         </div>
-                        <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-ink)]" />
+                        <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-ink)]" />
                       </a>
                     </li>
                   ))}

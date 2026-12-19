@@ -47,37 +47,25 @@ export default function Expertise() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="group relative flex flex-col justify-between bg-[var(--bg-card)] p-7 transition-colors duration-200 hover:bg-[var(--bg-elevated)] sm:p-9"
+                  className="group relative bg-[var(--bg-card)] p-7 transition-colors duration-200 hover:bg-[var(--bg-elevated)] sm:p-9"
                 >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono-tech text-xs font-semibold tracking-widest text-[var(--accent-ink)]">
-                        {item.number}
-                      </span>
-                      <Icon
-                        aria-hidden="true"
-                        className="h-5 w-5 text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]"
-                      />
-                    </div>
-
-                    <h3 className="mt-6 font-display text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-7 flex items-center justify-between border-t border-[var(--border)] pt-4">
-                    <span className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
-                      {item.tag}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-tech text-xs font-semibold tracking-widest text-[var(--accent-ink)]">
+                      {item.number}
                     </span>
-                    <span
+                    <Icon
                       aria-hidden="true"
-                      className="h-1.5 w-1.5 rounded-full bg-[var(--border-strong)] transition-colors duration-200 group-hover:bg-[var(--accent)]"
+                      className="h-5 w-5 text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]"
                     />
                   </div>
+
+                  <h3 className="mt-6 font-display text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                    {item.description}
+                  </p>
                 </m.article>
               );
             })}

@@ -13,7 +13,7 @@ export default function ThemeToggle({ theme, onToggle }) {
       aria-checked={!isDark}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} theme`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-      className="group relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-1 transition-colors hover:border-[var(--accent-ink)]"
+      className="group relative inline-flex h-8 w-[60px] shrink-0 items-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-secondary)] p-1 transition-all duration-200 hover:border-[var(--accent-ink)] hover:shadow-[0_0_16px_-2px_var(--accent-soft)]"
     >
       <m.span
         initial={false}

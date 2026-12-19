@@ -148,7 +148,7 @@ export default function CompetitiveProgramming() {
                   href={`https://codeforces.com/profile/${PROFILE.handles.codeforces}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                  className="hover-glow-btn inline-flex shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)]"
                 >
                   <span>Profile</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -173,7 +173,7 @@ export default function CompetitiveProgramming() {
                           <button
                             type="button"
                             onClick={loadCodeforces}
-                            className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                            className="hover-glow-btn inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)]"
                           >
                             <RefreshCw className="h-3 w-3" />
                             <span>Retry</span>
@@ -266,9 +266,6 @@ export default function CompetitiveProgramming() {
               <h3 className="font-mono-tech text-xs tracking-[0.16em] text-[var(--text-muted)] uppercase">
                 Contest Milestones
               </h3>
-              <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
-                Verified Official Standings
-              </span>
             </div>
 
             <div className="space-y-4">
@@ -296,7 +293,7 @@ export default function CompetitiveProgramming() {
                         href={item.verificationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex w-fit shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                        className="hover-glow-btn inline-flex w-fit shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)]"
                       >
                         <span>
                           {item.verificationLabel || "Verify Standings"}
@@ -335,9 +332,6 @@ export default function CompetitiveProgramming() {
               <h3 className="font-mono-tech text-xs tracking-[0.16em] text-[var(--text-muted)] uppercase">
                 Other CP Profiles
               </h3>
-              <span className="font-mono-tech text-[11px] text-[var(--text-muted)]">
-                Online Judges &amp; Practice Platforms
-              </span>
             </div>
 
             <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
@@ -347,7 +341,7 @@ export default function CompetitiveProgramming() {
                   href={platform.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between bg-[var(--bg-card)] p-6 transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
+                  className="hover-glow-block group relative flex flex-col justify-between bg-[var(--bg-card)] p-6"
                 >
                   <div>
                     <div className="flex items-center justify-between">
@@ -357,21 +351,17 @@ export default function CompetitiveProgramming() {
                       <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent-ink)]" />
                     </div>
 
-                    <h4 className="mt-4 flex items-center gap-2 font-display text-lg font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-ink)]">
+                    <h4 className="mt-4 flex items-center gap-2 font-display text-lg font-semibold text-[var(--text-primary)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]">
                       <BrandIcon
                         name={platform.name}
-                        className="h-5 w-5 shrink-0 text-[var(--text-secondary)] transition-colors group-hover:text-[var(--accent-ink)]"
+                        className="h-5 w-5 shrink-0 text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]"
                       />
                       <span>{platform.name}</span>
                     </h4>
 
-                    <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)]">
+                    <p className="mt-1 font-mono-tech text-xs text-[var(--text-secondary)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]/85">
                       @{platform.handle}
                     </p>
-                  </div>
-
-                  <div className="mt-5 border-t border-[var(--border)] pt-3.5 font-mono-tech text-[11px] text-[var(--text-muted)]">
-                    {platform.focus}
                   </div>
                 </a>
               ))}

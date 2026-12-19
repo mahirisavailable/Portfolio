@@ -155,7 +155,7 @@ export default function GitHubActivity() {
               href={`https://github.com/${PROFILE.handles.github}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex w-fit items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+              className="hover-glow-btn group inline-flex w-fit items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-primary)]"
             >
               <BrandIcon
                 name="GitHub"
@@ -231,7 +231,7 @@ export default function GitHubActivity() {
                     <button
                       type="button"
                       onClick={() => loadGitHub(true)}
-                      className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)] hover:text-[var(--accent-ink)]"
+                      className="hover-glow-btn inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-2 font-mono-tech text-xs text-[var(--text-primary)]"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       <span>Retry</span>

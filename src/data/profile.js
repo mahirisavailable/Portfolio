@@ -38,28 +38,24 @@ export const PROFILE = {
       title: "Competitive Programming",
       description:
         "Solving algorithmic challenges and developing problem-solving skills through Codeforces and LeetCode.",
-      tag: "CODEFORCES / LEETCODE",
     },
     {
       number: "02",
       title: "Data Structures & Algorithms",
       description:
         "Exploring algorithms, complexity, data structures, and efficient problem-solving techniques.",
-      tag: "COMPLEXITY / LOGIC",
     },
     {
       number: "03",
       title: "Software & Game Development",
       description:
         "Building games, tools, and applications to explore programming concepts through practical implementation.",
-      tag: "SYSTEMS / C / WEB",
     },
     {
       number: "04",
       title: "Continuous Learning",
       description:
         "Experimenting with technologies, exploring systems, and improving programming fundamentals.",
-      tag: "FUNDAMENTALS",
     },
   ],
   techStack: [
@@ -114,28 +110,24 @@ export const PROFILE = {
       name: "LeetCode",
       handle: "mahirisbusy",
       url: "https://leetcode.com/u/mahirisbusy/",
-      focus: "Data Structures & Algorithms",
     },
     {
       index: "02",
       name: "CodeChef",
       handle: "mahirisbusy",
       url: "https://www.codechef.com/users/mahirisbusy",
-      focus: "Competitive Contests",
     },
     {
       index: "03",
       name: "AtCoder",
       handle: "mahirisbusy",
       url: "https://atcoder.jp/users/mahirisbusy",
-      focus: "Algorithmic Contests",
     },
     {
       index: "04",
       name: "VJudge",
       handle: "mahirisbusy",
       url: "https://vjudge.net/user/mahirisbusy",
-      focus: "Virtual Contests & Problem Sets",
     },
   ],
   email: "mahirisbusy69@gmail.com",
