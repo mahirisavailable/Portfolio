@@ -69,7 +69,7 @@ export const PROFILE = {
     },
     {
       category: "Technologies",
-      items: ["VSCode", "Vercel", "Unity", "Antigravity"],
+      items: ["Github" , "Unity", "VS Code", "Vercel"],
     },
     {
       category: "Focus Areas",
@@ -131,6 +131,7 @@ export const PROFILE = {
     },
   ],
   email: "mahirisbusy69@gmail.com",
+  resumeUrl: "/Mahir_Ahmed_Resume.pdf",
   socials: [
     {
       name: "GitHub",
@@ -141,6 +142,11 @@ export const PROFILE = {
       name: "Itch.io",
       handle: "mahirisbusy.itch.io",
       url: "https://mahirisbusy.itch.io/",
+    },
+    {
+      name: "WhatsApp",
+      handle: "@mahirisbusy",
+      url: "https://wa.me/8801830570911",
     },
     {
       name: "Instagram",

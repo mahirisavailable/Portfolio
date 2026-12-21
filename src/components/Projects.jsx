@@ -49,14 +49,14 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
+      className="overflow-x-clip border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <m.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.5 }}
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
             <span>/* PROJECTS */</span>
@@ -69,8 +69,8 @@ export default function Projects() {
                 Featured Works
               </h2>
               <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
-                Practical implementations across game logic, software concepts,
-                and algorithmic problem-solving
+                Playable games, interactive tools, and web builds crafted with
+                clean logic and hands-on iteration
               </p>
             </div>
           </div>
@@ -82,10 +82,28 @@ export default function Projects() {
               return (
                 <m.article
                   key={project.id}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.15 }}
-                  transition={{ duration: 0.45, delay: idx * 0.05 }}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : {
+                          opacity: 0,
+                          x: reverse ? 56 : -56,
+                          clipPath: reverse
+                            ? "inset(0 0 0 38%)"
+                            : "inset(0 38% 0 0)",
+                        }
+                  }
+                  whileInView={{
+                    opacity: 1,
+                    x: 0,
+                    clipPath: "inset(0 0 0 0)",
+                  }}
+                  viewport={{ once: true, amount: 0.22 }}
+                  transition={{
+                    duration: 0.85,
+                    delay: idx === 0 ? 0.05 : 0.08,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className="group grid grid-cols-1 overflow-hidden border border-[var(--border)] bg-[var(--bg-card)] transition-colors duration-200 hover:border-[var(--border-strong)] lg:grid-cols-12"
                 >
                   {/* Visual Preview */}
@@ -101,6 +119,8 @@ export default function Projects() {
                     <img
                       src={project.image}
                       alt={project.imageAlt}
+                      width={project.imageWidth}
+                      height={project.imageHeight}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover/img:scale-[1.03]"
@@ -119,7 +139,7 @@ export default function Projects() {
                         </span>
                       )}
                     </div>
-                    <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 border border-white/15 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] tracking-wider text-[#F0F2EB] uppercase opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover/img:opacity-100">
+                    <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 border border-white/15 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] tracking-wider text-[#F0F2EB] uppercase opacity-90 backdrop-blur-sm transition-opacity duration-200 sm:opacity-0 sm:group-hover/img:opacity-100">
                       <Maximize2 className="h-3 w-3 text-[#B7F34A]" />
                       <span>Expand</span>
                     </span>
@@ -132,9 +152,16 @@ export default function Projects() {
                     }`}
                   >
                     <div>
-                      <span className="font-mono-tech text-[11px] tracking-wider text-[var(--accent-ink)] uppercase">
-                        {project.category}
-                      </span>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-mono-tech text-[11px] tracking-wider text-[var(--accent-ink)] uppercase">
+                          {project.category}
+                        </span>
+                        {project.team && (
+                          <span className="border border-[var(--border)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono-tech text-[10px] tracking-wider text-[var(--text-secondary)] uppercase">
+                            {project.team}
+                          </span>
+                        )}
+                      </div>
 
                       <h3 className="mt-2.5 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
                         {project.title}
@@ -143,6 +170,19 @@ export default function Projects() {
                       <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
                         {project.description}
                       </p>
+
+                      {project.highlights?.length > 0 && (
+                        <ul className="mt-3 space-y-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                          {project.highlights.map((point) => (
+                            <li key={point} className="flex gap-2">
+                              <span aria-hidden="true" className="text-[var(--accent-ink)]">
+                                •
+                              </span>
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
 
                       {project.note && (
                         <p className="mt-3 font-mono-tech text-[11px] text-[var(--text-muted)]">
@@ -224,26 +264,33 @@ export default function Projects() {
             </div>
 
             <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2 lg:grid-cols-4">
-              {SECONDARY_PROJECTS.map((item) => (
-                <article
+              {SECONDARY_PROJECTS.map((item, idx) => (
+                <m.article
                   key={item.id}
-                  className="flex flex-col justify-between bg-[var(--bg-card)] p-6 transition-colors hover:bg-[var(--bg-elevated)]"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{
+                    duration: 0.65,
+                    delay: idx * 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="group relative flex flex-col justify-between bg-[var(--bg-card)] p-6 transition-colors duration-200 hover:bg-[var(--bg-elevated)]"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 right-0 left-0 z-10 h-[2px] origin-left scale-x-0 bg-[var(--accent)] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  />
                   <div>
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-mono-tech text-[11px] text-[var(--accent-ink)]">
                         {item.index}
                       </span>
-                      <div className="flex gap-1.5">
-                        {item.technologies.map((t) => (
-                          <span
-                            key={t}
-                            className="font-mono-tech text-[10px] text-[var(--text-muted)] uppercase"
-                          >
-                            {t}
-                          </span>
-                        ))}
-                      </div>
+                      {item.team && (
+                        <span className="border border-[var(--border)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono-tech text-[10px] tracking-wider text-[var(--text-secondary)] uppercase">
+                          {item.team}
+                        </span>
+                      )}
                     </div>
 
                     <h4 className="mt-3 font-display text-lg font-semibold text-[var(--text-primary)]">
@@ -255,7 +302,19 @@ export default function Projects() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4 font-mono-tech text-[11px]">
+                  <div className="mt-5">
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.technologies.map((t) => (
+                        <span
+                          key={t}
+                          className="border border-[var(--border)] bg-[var(--bg-secondary)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--text-primary)]"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="mt-3.5 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4 font-mono-tech text-[11px]">
                     {item.links.repo ? (
                       <a
                         href={item.links.repo}
@@ -276,10 +335,10 @@ export default function Projects() {
                         href={item.links.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[var(--accent-ink)] hover:underline"
+                        className="group/demo inline-flex items-center gap-1 text-[var(--accent-ink)] hover:underline"
                       >
                         <span>{item.links.demoLabel || "Live"}</span>
-                        <ArrowUpRight className="h-3 w-3" />
+                        <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover/demo:translate-x-0.5 group-hover/demo:-translate-y-0.5" />
                       </a>
                     ) : null}
 
@@ -288,8 +347,9 @@ export default function Projects() {
                         Links pending
                       </span>
                     )}
+                    </div>
                   </div>
-                </article>
+                </m.article>
               ))}
             </div>
           </div>
@@ -342,6 +402,8 @@ export default function Projects() {
                 <img
                   src={previewProject.image}
                   alt={previewProject.imageAlt}
+                  width={previewProject.imageWidth}
+                  height={previewProject.imageHeight}
                   className="max-h-[75vh] w-full object-contain"
                 />
               </div>

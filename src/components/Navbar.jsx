@@ -7,10 +7,25 @@ import ThemeToggle from './ThemeToggle';
 export default function Navbar({ activeSection, theme, onToggleTheme }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const headerRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const firstMobileLinkRef = useRef(null);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const focusFrame = requestAnimationFrame(() => {
+      firstMobileLinkRef.current?.focus();
+    });
+    return () => cancelAnimationFrame(focusFrame);
+  }, [mobileOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape' && mobileOpen) {
+        setMobileOpen(false);
+        requestAnimationFrame(() => {
+          menuButtonRef.current?.focus();
+        });
+      }
     };
     const handleResize = () => {
       if (window.innerWidth >= 768) setMobileOpen(false);
@@ -108,6 +123,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
         <div className="flex items-center gap-2.5 md:hidden">
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
@@ -137,6 +153,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
                 return (
                   <li key={item.id}>
                     <a
+                      ref={idx === 0 ? firstMobileLinkRef : undefined}
                       href={`#${item.id}`}
                       onClick={(e) => {
                         e.preventDefault();

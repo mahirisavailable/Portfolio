@@ -267,6 +267,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
                       data-cursor="interactive"
                       aria-label={`${pt.contestName}, ${formatDate(pt.date)}, rating ${pt.newRating}`}
                       onMouseEnter={() => setActiveIndex(pt.idx)}
+                      onClick={() => setActiveIndex(pt.idx)}
                       onFocus={() => setActiveIndex(pt.idx)}
                       onBlur={() => setActiveIndex(null)}
                     />

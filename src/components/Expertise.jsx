@@ -47,7 +47,7 @@ export default function Expertise() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="group relative bg-[var(--bg-card)] p-7 transition-colors duration-200 hover:bg-[var(--bg-elevated)] sm:p-9"
+                  className="relative bg-[var(--bg-card)] p-7 sm:p-9"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-mono-tech text-xs font-semibold tracking-widest text-[var(--accent-ink)]">
@@ -55,7 +55,7 @@ export default function Expertise() {
                     </span>
                     <Icon
                       aria-hidden="true"
-                      className="h-5 w-5 text-[var(--text-muted)] transition-colors duration-200 group-hover:text-[var(--accent-ink)]"
+                      className="h-5 w-5 text-[var(--text-muted)]"
                     />
                   </div>
 

@@ -7,14 +7,28 @@ import BrandIcon from "./BrandIcon";
 
 const RatingProgressChart = lazy(() => import("./RatingProgressChart"));
 
-function StatCell({ label, value, highlight = false, capitalizeValue = true }) {
+function StatCell({
+  label,
+  value,
+  highlight = false,
+  capitalizeValue = true,
+  className = "",
+}) {
+  const isLongValue = String(value ?? "").length > 12;
+
   return (
-    <div className="min-w-0 border border-[var(--border)] bg-[var(--bg-secondary)] p-3.5 sm:p-4">
+    <div
+      className={`min-w-0 border border-[var(--border)] bg-[var(--bg-secondary)] p-3.5 sm:p-4 ${className}`}
+    >
       <dt className="font-mono-tech text-[11px] tracking-wider text-[var(--text-muted)] uppercase">
         {label}
       </dt>
       <dd
-        className={`mt-1.5 font-display text-lg font-bold tracking-tight break-words sm:text-xl lg:text-2xl ${
+        className={`mt-1.5 font-display font-bold tracking-tight break-words ${
+          isLongValue
+            ? "text-base sm:text-lg xl:text-xl"
+            : "text-lg sm:text-xl lg:text-2xl"
+        } ${
           capitalizeValue ? "capitalize" : ""
         } ${highlight ? "text-[var(--accent-ink)]" : "text-[var(--text-primary)]"}`}
       >
@@ -148,10 +162,10 @@ export default function CompetitiveProgramming() {
                   href={`https://codeforces.com/profile/${PROFILE.handles.codeforces}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover-glow-btn inline-flex shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)]"
+                  className="hover-glow-btn group inline-flex shrink-0 items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-primary)]"
                 >
-                  <span>Profile</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <span>View Profile</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
 
@@ -293,21 +307,22 @@ export default function CompetitiveProgramming() {
                         href={item.verificationUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover-glow-btn inline-flex w-fit shrink-0 items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)]"
+                        className="hover-glow-btn group inline-flex w-fit shrink-0 items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-primary)]"
                       >
                         <span>
                           {item.verificationLabel || "Verify Standings"}
                         </span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </a>
                     )}
                   </div>
 
-                  <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  <dl className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     <StatCell
                       label="Team"
                       value={item.team}
                       capitalizeValue={false}
+                      className="sm:col-span-2 lg:col-span-1"
                     />
                     <StatCell
                       label="Position"
