@@ -56,7 +56,7 @@ export default function Projects() {
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: "some" }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="mb-10 flex items-center gap-3 font-mono-tech text-xs tracking-[0.18em] text-[var(--accent-ink)] uppercase">
             <span>/* PROJECTS */</span>
@@ -100,7 +100,7 @@ export default function Projects() {
                   }}
                   viewport={{ once: true, amount: 0.22 }}
                   transition={{
-                    duration: 0.85,
+                    duration: 0.8,
                     delay: idx === 0 ? 0.05 : 0.08,
                     ease: [0.22, 1, 0.36, 1],
                   }}
