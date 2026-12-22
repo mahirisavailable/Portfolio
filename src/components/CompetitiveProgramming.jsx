@@ -67,31 +67,16 @@ export default function CompetitiveProgramming() {
     error: null,
   });
 
-  const loadCodeforces = useCallback(async () => {
-    setCfState({ loading: true, data: null, error: null });
-    try {
-      const data = await fetchCodeforcesStats(PROFILE.handles.codeforces, {
-        forceRefresh: true,
-      });
-      setCfState({ loading: false, data, error: null });
-    } catch (err) {
-      setCfState({
-        loading: false,
-        data: null,
-        error: err?.message || "Unable to reach Codeforces API",
-      });
-    }
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function init() {
+  const loadCodeforces = useCallback(
+    async (forceRefresh = true, isCancelled = () => false) => {
+      setCfState({ loading: true, data: null, error: null });
       try {
-        const cf = await fetchCodeforcesStats(PROFILE.handles.codeforces);
-        if (!cancelled) setCfState({ loading: false, data: cf, error: null });
+        const data = await fetchCodeforcesStats(PROFILE.handles.codeforces, {
+          forceRefresh,
+        });
+        if (!isCancelled()) setCfState({ loading: false, data, error: null });
       } catch (err) {
-        if (!cancelled) {
+        if (!isCancelled()) {
           setCfState({
             loading: false,
             data: null,
@@ -99,13 +84,17 @@ export default function CompetitiveProgramming() {
           });
         }
       }
-    }
+    },
+    [],
+  );
 
-    init();
+  useEffect(() => {
+    let cancelled = false;
+    loadCodeforces(false, () => cancelled);
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [loadCodeforces]);
 
   return (
     <section
@@ -186,7 +175,7 @@ export default function CompetitiveProgramming() {
                         <div className="mt-4 flex flex-wrap gap-3">
                           <button
                             type="button"
-                            onClick={loadCodeforces}
+                            onClick={() => loadCodeforces(true)}
                             className="hover-glow-btn inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-card)] px-3 py-1.5 font-mono-tech text-xs text-[var(--text-primary)]"
                           >
                             <RefreshCw className="h-3 w-3" />
@@ -298,7 +287,7 @@ export default function CompetitiveProgramming() {
                         {item.title}
                       </h4>
                       <p className="mt-1.5 font-mono-tech text-xs text-[var(--text-secondary)]">
-                        {item.subtitle || item.institution}
+                        {item.subtitle}
                       </p>
                     </div>
 

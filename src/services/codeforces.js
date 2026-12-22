@@ -178,7 +178,6 @@ export async function fetchGitHubActivity(username, options = {}) {
           ? contribRes.total.lastYear
           : contribRes.contributions.reduce((sum, d) => sum + (d.count || 0), 0),
       publicRepos: typeof userRes?.public_repos === 'number' ? userRes.public_repos : null,
-      followers: typeof userRes?.followers === 'number' ? userRes.followers : null,
     };
   });
 }

@@ -1,8 +1,5 @@
 export const PROFILE = {
-  name: "Mahir Ahmed",
   wordmark: "MAHIR AHMED",
-  title: "Computer Science Student & Aspiring Software Engineer",
-  university: "Bangladesh University of Engineering & Technology (BUET)",
   universityShort: "BUET",
   locationLabel: "Dhaka, Bangladesh",
   heroLabel: "COMPUTER SCIENCE STUDENT · BUET",
@@ -85,11 +82,6 @@ export const PROFILE = {
   handles: {
     github: "mahirisavailable",
     codeforces: "mahirisbusy",
-    leetcode: "mahirisbusy",
-    codechef: "mahirisbusy",
-    atcoder: "mahirisbusy",
-    vjudge: "mahirisbusy",
-    itchio: "mahirisbusy",
   },
   cpAchievements: [
     {

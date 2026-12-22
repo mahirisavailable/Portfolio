@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Layers, Maximize2, X } from "lucide-react";
+import { ArrowUpRight, Maximize2, X } from "lucide-react";
 import { FEATURED_PROJECTS, SECONDARY_PROJECTS } from "../data/projects";
 import BrandIcon from "./BrandIcon";
 
@@ -133,11 +133,6 @@ export default function Projects() {
                       <span className="border border-white/15 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] tracking-widest text-[#F0F2EB] uppercase backdrop-blur-sm">
                         Project {project.index}
                       </span>
-                      {project.isDummyImage && (
-                        <span className="border border-[#B7F34A]/40 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] tracking-wider text-[#B7F34A] uppercase backdrop-blur-sm">
-                          Dummy Preview
-                        </span>
-                      )}
                     </div>
                     <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 border border-white/15 bg-black/75 px-2.5 py-1 font-mono-tech text-[10px] tracking-wider text-[#F0F2EB] uppercase opacity-90 backdrop-blur-sm transition-opacity duration-200 sm:opacity-0 sm:group-hover/img:opacity-100">
                       <Maximize2 className="h-3 w-3 text-[#B7F34A]" />
@@ -184,13 +179,7 @@ export default function Projects() {
                         </ul>
                       )}
 
-                      {project.note && (
-                        <p className="mt-3 font-mono-tech text-[11px] text-[var(--text-muted)]">
-                          // {project.note}
-                        </p>
-                      )}
-
-                      {/* Tech Tags or Concept Placeholder Tags */}
+                      {/* Tech Tags */}
                       <div className="mt-6 flex flex-wrap gap-2">
                         {project.technologies.map((tech) => (
                           <span
@@ -198,14 +187,6 @@ export default function Projects() {
                             className="border border-[var(--border)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--text-primary)]"
                           >
                             {tech}
-                          </span>
-                        ))}
-                        {project.placeholderTags?.map((tag) => (
-                          <span
-                            key={tag}
-                            className="border border-dashed border-[var(--border-strong)] bg-[var(--bg-secondary)] px-2.5 py-1 font-mono-tech text-[11px] text-[var(--text-muted)]"
-                          >
-                            {tag}
                           </span>
                         ))}
                       </div>
@@ -238,15 +219,6 @@ export default function Projects() {
                           <span>{project.links.demoLabel || "Live Demo"}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
-                      )}
-
-                      {!project.links.repo && !project.links.demo && (
-                        <span className="inline-flex items-center gap-2 font-mono-tech text-xs text-[var(--text-muted)]">
-                          <Layers className="h-3.5 w-3.5 text-[var(--accent-ink)]" />
-                          <span>
-                            Concept stage — repository not yet published
-                          </span>
-                        </span>
                       )}
                     </div>
                   </div>

@@ -21,13 +21,11 @@ export const FEATURED_PROJECTS = [
     imageHeight: 768,
     imageAlt:
       'Collage of PacMan: Remix screenshots showing classic maze gameplay, title menu with Wormhole and Tom & Jerry theme options, Tom & Jerry gameplay, and the Game Over high score screen',
-    isDummyImage: false,
     links: {
       repo: 'https://github.com/mahirisavailable/PacMan',
       demo: 'https://mahirisbusy.itch.io/pacman-remix',
       demoLabel: 'Download',
     },
-    accentStyle: 'arcade',
   },
   {
     id: 'ninth-floor',
@@ -47,13 +45,11 @@ export const FEATURED_PROJECTS = [
     imageHeight: 900,
     imageAlt:
       'Collage of Ninth Floor screenshots showing the title screen, 1D campus gate movement, Roll the Ball sliding groove puzzle, and Detective Diary evidence notebook',
-    isDummyImage: false,
     links: {
       repo: 'https://github.com/RR-akif/DOF_GameJam',
       demo: 'https://imminent-frog.itch.io/ninth-floor',
       demoLabel: 'Download',
     },
-    accentStyle: 'detective',
   },
   {
     id: 'aniblog',
@@ -68,13 +64,11 @@ export const FEATURED_PROJECTS = [
     imageHeight: 868,
     imageAlt:
       'Screenshot of AniBlog showing the dark-themed header, search input, tag filter dropdown, and character study article cards',
-    isDummyImage: false,
     links: {
       repo: 'https://github.com/mahirisavailable/AniBlog',
       demo: 'https://mahirisavailable.github.io/AniBlog/',
       demoLabel: 'Live Site',
     },
-    accentStyle: 'editorial',
   },
 ];
 
