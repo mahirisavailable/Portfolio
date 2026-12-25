@@ -19,7 +19,7 @@ function buildNiceTicks(minVal, maxVal) {
   return { ticks, low, high };
 }
 
-export default function RatingProgressChart({ history, loading, error, handle }) {
+export default function RatingProgressChart({ history, loading, handle }) {
   const [activeIndex, setActiveIndex] = useState(null);
 
   const chart = useMemo(() => {
@@ -68,7 +68,6 @@ export default function RatingProgressChart({ history, loading, error, handle })
       ticks,
       low,
       high,
-      plotW,
       plotH,
       linePath,
       areaPath,
@@ -93,7 +92,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
         <div
           aria-busy="true"
           aria-label="Loading Codeforces rating graph"
-          className="mt-4 flex h-56 animate-pulse items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)]"
+          className="mt-4 flex h-56 animate-pulse items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)]"
         >
           <span className="font-mono-tech text-xs text-[var(--text-muted)]">
             Loading contest rating history...
@@ -101,23 +100,21 @@ export default function RatingProgressChart({ history, loading, error, handle })
         </div>
       )}
 
-      {/* Error / Empty Fallback */}
-      {!loading && (error || !chart) && (
-        <div className="mt-4 border border-[var(--border)] bg-[var(--bg-secondary)] p-6 text-center">
+      {/* Empty Fallback */}
+      {!loading && !chart && (
+        <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-6 text-center">
           <p className="font-mono-tech text-xs text-[var(--text-secondary)]">
-            {error
-              ? 'Contest rating history could not be loaded right now.'
-              : `No rated contest history found for ${handle}.`}
+            No rated contest history found for {handle}.
           </p>
         </div>
       )}
 
       {/* Interactive Chart */}
-      {!loading && !error && chart && (
+      {!loading && chart && (
         <div className="mt-4">
           {/* Active Contest Telemetry Bar */}
           {inspected && (
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-2.5 font-mono-tech text-xs">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] px-4 py-2.5 font-mono-tech text-xs">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
                 <span className="truncate font-medium text-[var(--text-primary)]">
@@ -146,7 +143,7 @@ export default function RatingProgressChart({ history, loading, error, handle })
           )}
 
           {/* Responsive SVG Line Chart */}
-          <div className="w-full border border-[var(--border)] bg-[var(--bg-secondary)] p-2 sm:p-4">
+          <div className="w-full rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-2 sm:p-4">
             <svg
               viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
               role="img"

@@ -25,7 +25,7 @@ export default function TechStack() {
             What powers the builds
           </h2>
 
-          <div className="mt-10 divide-y divide-[var(--border)] border border-[var(--border)] bg-[var(--bg-card)]">
+          <div className="mt-10 divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
             {PROFILE.techStack.map((group) => (
               <div
                 key={group.category}
@@ -41,7 +41,7 @@ export default function TechStack() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)]"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)]"
                     >
                       <span
                         aria-hidden="true"

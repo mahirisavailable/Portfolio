@@ -101,7 +101,7 @@ export default function Contact() {
               <div className="mt-9 flex flex-wrap items-center gap-3.5">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="group inline-flex items-center gap-2.5 border border-transparent bg-[var(--accent)] px-7 py-4 font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-on-fill)] uppercase transition-colors hover:bg-[var(--accent-hover)]"
+                  className="group inline-flex items-center gap-2.5 rounded-lg border border-transparent bg-[var(--accent)] px-7 py-4 font-mono-tech text-xs font-semibold tracking-wider text-[var(--accent-on-fill)] uppercase transition-colors hover:bg-[var(--accent-hover)]"
                 >
                   <Mail className="h-4 w-4" />
                   <span>Let&apos;s Talk</span>
@@ -112,7 +112,7 @@ export default function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="hover-glow-btn inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-4 font-mono-tech text-xs text-[var(--text-primary)]"
+                  className="hover-glow-btn inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-4 font-mono-tech text-xs text-[var(--text-primary)]"
                 >
                   {copied ? (
                     <>
@@ -130,7 +130,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={openResumeModal}
-                  className="hover-glow-btn group inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-4 font-mono-tech text-xs text-[var(--text-primary)]"
+                  className="hover-glow-btn group inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-card)] px-5 py-4 font-mono-tech text-xs text-[var(--text-primary)]"
                 >
                   <FileText className="h-4 w-4 text-[var(--text-muted)] transition-colors group-hover:text-[var(--accent-ink)]" />
                   <span>Resume</span>
@@ -140,7 +140,7 @@ export default function Contact() {
 
             {/* Social Directory */}
             <div className="lg:col-span-5">
-              <div className="border border-[var(--border)] bg-[var(--bg-card)]">
+              <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
                 <div className="border-b border-[var(--border)] px-5 py-3 font-mono-tech text-[11px] tracking-[0.16em] text-[var(--text-muted)] uppercase">
                   Elsewhere Online
                 </div>
@@ -198,7 +198,7 @@ export default function Contact() {
               exit={prefersReducedMotion ? false : { scale: 0.96, opacity: 0 }}
               transition={{ duration: 0.16 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-5xl border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-2xl"
+              className="w-full max-w-5xl overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-2xl"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-6">
                 <div>
@@ -215,7 +215,7 @@ export default function Contact() {
                     ref={downloadLinkRef}
                     href={PROFILE.resumeUrl}
                     download="Mahir_Ahmed_Resume.pdf"
-                    className="inline-flex items-center gap-2 border border-transparent bg-[var(--accent)] px-3.5 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
+                    className="inline-flex items-center gap-2 rounded-lg border border-transparent bg-[var(--accent)] px-3.5 py-2 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
                   >
                     <Download className="h-3.5 w-3.5" />
                     <span>Download</span>
@@ -226,7 +226,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => setResumeOpen(false)}
                     aria-label="Close resume"
-                    className="hover-glow-btn inline-flex h-8 w-8 items-center justify-center border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]"
+                    className="hover-glow-btn inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -238,9 +238,9 @@ export default function Contact() {
                   data={`${PROFILE.resumeUrl}#view=FitH`}
                   type="application/pdf"
                   aria-label="Mahir Ahmed Resume PDF"
-                  className="h-[75vh] w-full bg-white"
+                  className="h-[75vh] w-full rounded-xl bg-white"
                 >
-                  <div className="flex h-[75vh] flex-col items-center justify-center gap-4 bg-[var(--bg-card)] p-6 text-center">
+                  <div className="flex h-[75vh] flex-col items-center justify-center gap-4 rounded-xl bg-[var(--bg-card)] p-6 text-center">
                     <FileText className="h-8 w-8 text-[var(--accent-ink)]" />
                     <p className="max-w-sm text-sm text-[var(--text-secondary)]">
                       Inline PDF preview is unavailable in this browser.
@@ -248,7 +248,7 @@ export default function Contact() {
                     <a
                       href={PROFILE.resumeUrl}
                       download="Mahir_Ahmed_Resume.pdf"
-                      className="inline-flex items-center gap-2 border border-transparent bg-[var(--accent)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
+                      className="inline-flex items-center gap-2 rounded-lg border border-transparent bg-[var(--accent)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>Download Resume PDF</span>

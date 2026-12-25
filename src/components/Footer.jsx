@@ -24,7 +24,7 @@ export default function Footer() {
           <a
             href="#hero"
             onClick={scrollToTop}
-            className="hover-glow-btn group inline-flex items-center gap-2 border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)]"
+            className="hover-glow-btn group inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2 font-mono-tech text-xs text-[var(--text-primary)]"
           >
             <span>Back to Top</span>
             <ArrowUp className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5" />

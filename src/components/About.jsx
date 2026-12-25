@@ -41,7 +41,7 @@ export default function About() {
 
             {/* Right Column: Compact Facts Table */}
             <div className="lg:col-span-5">
-              <div className="border border-[var(--border)] bg-[var(--bg-card)]">
+              <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
                 <div className="border-b border-[var(--border)] px-5 py-3 font-mono-tech text-[11px] tracking-[0.16em] text-[var(--text-muted)] uppercase">
                   Profile Snapshot
                 </div>

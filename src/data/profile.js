@@ -1,16 +1,15 @@
 export const PROFILE = {
   wordmark: "MAHIR AHMED",
-  universityShort: "BUET",
   locationLabel: "Dhaka, Bangladesh",
-  heroLabel: "COMPUTER SCIENCE STUDENT · BUET",
+  heroLabel: "COMPUTER SCIENCE STUDENT",
   heroHeadlineLine1: "Turning curiosity",
   heroHeadlineLine2: "into working code.",
   heroIntro:
-    "Hi! I'm Mahir, studying CSE at BUET while exploring competitive programming and building projects like games and web apps.",
+    "Hi! I'm Mahir, studying CSE at BUET while exploring competitive programming and building hands-on projects.",
   aboutIntro:
-    "I'm a Computer Science student and a passionate programmer with a deep love for problem-solving and competitive programming. I enjoy building projects and games to learn systems and algorithms, and I continuously focus on improving my skills in data structures, algorithms, and low-level programming.",
+    "I study CSE at BUET and spend most of my time splitting between algorithmic contests and hands-on builds. Writing games from scratch, competing in team contests and hackathons, and piecing together web apps all satisfy the same itch: turning an idea into something you can actually run.",
   aboutNarrative:
-    "I enjoy understanding how things work beneath the surface. Whether it's implementing an algorithm, building a small game, or developing a web application, I see every project as an opportunity to learn something new.",
+    "I like getting close to how things work under the hood rather than treating tools as black boxes. Every bug, bottleneck, or messy prototype teaches me more than reading about it ever could.",
   aboutFacts: [
     {
       label: "University",
@@ -85,7 +84,6 @@ export const PROFILE = {
   },
   cpAchievements: [
     {
-      index: "01",
       badge: "ICPC · Team Contest · 2026",
       title: "ICPC Asia Dhaka Regional 2026",
       team: "BUET_Coughing_Babies",

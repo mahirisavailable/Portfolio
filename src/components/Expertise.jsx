@@ -15,9 +15,21 @@ export default function Expertise() {
   return (
     <section
       id="expertise"
-      className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
+      className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      {/* Subtle grid backdrop fading into the section edges */}
+      <div
+        aria-hidden="true"
+        className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-75"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 90% 80% at 50% 58%, #000 45%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 90% 80% at 50% 58%, #000 45%, transparent 100%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <m.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -36,34 +48,31 @@ export default function Expertise() {
             From optimizing time complexity on online judges to shipping playable prototypes.
           </p>
 
-          {/* 2x2 Hairline Editorial Grid */}
-          <div className="mt-10 grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] md:grid-cols-2">
+          {/* Single-row vertical card showcase */}
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             {PROFILE.expertise.map((item, idx) => {
               const Icon = ICONS[item.number] || Terminal;
               return (
                 <m.article
                   key={item.number}
-                  initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="relative bg-[var(--bg-card)] p-7 sm:p-9"
+                  className="expertise-card group flex h-full flex-col items-center rounded-2xl px-6 py-10 text-center"
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-xs font-semibold tracking-widest text-[var(--accent-ink)]">
-                      {item.number}
-                    </span>
+                  <div className="expertise-card-icon relative z-10 mb-7 flex h-14 w-14 items-center justify-center rounded-xl">
                     <Icon
                       aria-hidden="true"
-                      className="h-5 w-5 text-[var(--text-muted)]"
+                      className="h-6 w-6 text-[var(--text-secondary)] transition-colors duration-300 group-hover:text-[var(--accent-ink)]"
                     />
                   </div>
 
-                  <h3 className="mt-6 font-display text-xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                  <h3 className="relative z-10 font-display text-lg font-semibold leading-snug tracking-tight text-[var(--text-primary)] lg:min-h-[3.1rem]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                  <p className="relative z-10 mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">
                     {item.description}
                   </p>
                 </m.article>

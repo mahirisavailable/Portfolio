@@ -98,11 +98,12 @@
 }
 
 .hover-glow-block {
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 
 .hover-glow-block:hover {
   z-index: 10;
+  border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
   background-color: color-mix(in srgb, var(--accent) 8%, var(--bg-card));
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 45%, transparent),
@@ -123,12 +124,274 @@
     0 0 18px -2px var(--accent-soft);
 }
 
+/* Soft magnetic lift + rim glow + sibling dim on Additional Builds cards */
+.additional-build-card {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+  will-change: transform;
+}
+
+.additional-build-card:hover,
+.additional-build-card:focus-within {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent-ink) 55%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 4%, var(--bg-card));
+  box-shadow:
+    0 20px 38px -18px color-mix(in srgb, var(--accent) 42%, transparent),
+    0 10px 24px -14px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 color-mix(in srgb, var(--accent-ink) 22%, transparent);
+}
+
+html.light .additional-build-card:hover,
+html.light .additional-build-card:focus-within {
+  box-shadow:
+    0 20px 36px -18px color-mix(in srgb, var(--accent) 34%, transparent),
+    0 10px 24px -14px rgba(17, 20, 17, 0.16),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .additional-builds-grid:has(.additional-build-card:hover)
+    .additional-build-card:not(:hover) {
+    opacity: 0.68;
+  }
+}
+
+/* Centered vertical interest cards with theme-matched accent edge on hover */
+.expertise-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background-color: color-mix(in srgb, var(--bg-card) 92%, transparent);
+  transition:
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.expertise-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 85% 45% at 50% 105%,
+    color-mix(in srgb, var(--accent) 16%, transparent) 0%,
+    transparent 70%
+  );
+  transition: opacity 0.28s ease;
+}
+
+.expertise-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleX(0.35);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent-ink) 75%, transparent) 22%,
+    var(--accent) 50%,
+    color-mix(in srgb, var(--accent-ink) 75%, transparent) 78%,
+    transparent 100%
+  );
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 65%, transparent);
+  transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.expertise-card:hover {
+  border-color: color-mix(in srgb, var(--accent-ink) 50%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 4%, var(--bg-card));
+  box-shadow:
+    0 12px 32px -18px color-mix(in srgb, var(--accent) 32%, transparent),
+    inset 0 1px 0 0 color-mix(in srgb, var(--accent-ink) 18%, transparent);
+}
+
+.expertise-card:hover::before {
+  opacity: 1;
+}
+
+.expertise-card:hover::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.expertise-card-icon {
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-secondary);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+html.light .expertise-card-icon {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.65);
+}
+
+.expertise-card:hover .expertise-card-icon {
+  border-color: color-mix(in srgb, var(--accent-ink) 45%, transparent);
+  background-color: var(--accent-soft);
+  box-shadow: 0 0 18px -4px var(--accent-soft);
+}
+
 /* Subtle architectural grid inspired by technical editorial surfaces */
 .bg-editorial-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+/* Cursor-reactive accent grid spotlight (driven by --spot-x / --spot-y CSS vars) */
+.hero-grid-spotlight {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent-ink) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent-ink) 38%, transparent) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(
+    circle 260px at var(--spot-x, 50%) var(--spot-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 260px at var(--spot-x, 50%) var(--spot-y, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 100%
+  );
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.35s ease;
+}
+
+html.light .hero-grid-spotlight {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent-ink) 28%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent-ink) 28%, transparent) 1px, transparent 1px);
+}
+
+.hero-cursor-glow {
+  background: radial-gradient(
+    circle 340px at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--accent) 11%, transparent) 0%,
+    transparent 70%
+  );
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.35s ease;
+}
+
+html.light .hero-cursor-glow {
+  background: radial-gradient(
+    circle 320px at var(--spot-x, 50%) var(--spot-y, 50%),
+    color-mix(in srgb, var(--accent) 7%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+/* Subtle editorial film grain & edge vignette for Hero depth */
+.hero-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+html.light .hero-film-grain {
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+}
+
+.hero-vignette {
+  background: radial-gradient(
+    ellipse 80% 72% at 50% 48%,
+    transparent 42%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+}
+
+html.light .hero-vignette {
+  background: radial-gradient(
+    ellipse 84% 76% at 50% 48%,
+    transparent 48%,
+    rgba(17, 20, 17, 0.055) 100%
+  );
+}
+
+@keyframes scrollCuePulse {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: scrollCuePulse 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Primary CTA shimmer sweep & subtle hover lift glow */
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.52) 50%,
+    transparent 82%
+  );
+  transform: translateX(-125%) skewX(-18deg);
+  transition: transform 0s linear;
+}
+
+html.light .cta-shimmer::after {
+  background: linear-gradient(
+    110deg,
+    transparent 18%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 82%
+  );
+}
+
+.cta-shimmer:hover {
+  box-shadow: 0 10px 28px -8px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.cta-shimmer:hover::after {
+  transform: translateX(125%) skewX(-18deg);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Restrained ambient corner glow echoing the reference aesthetic */
@@ -148,6 +411,44 @@
   );
 }
 
+/* Dramatic rim-lit cutout portrait + radial accent halo behind silhouette */
+.hero-rim-halo {
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 44%,
+    color-mix(in srgb, var(--accent) 44%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 18%, transparent) 38%,
+    rgba(114, 189, 52, 0.06) 62%,
+    transparent 82%
+  );
+  filter: blur(22px);
+}
+
+html.light .hero-rim-halo {
+  background: radial-gradient(
+    ellipse 50% 46% at 50% 44%,
+    color-mix(in srgb, var(--accent) 26%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 10%, transparent) 42%,
+    transparent 78%
+  );
+  filter: blur(20px);
+}
+
+.hero-cutout-img {
+  filter:
+    saturate(0.86)
+    contrast(1.06)
+    brightness(0.95)
+    drop-shadow(0 -3px 16px color-mix(in srgb, var(--accent) 26%, transparent))
+    drop-shadow(0 0 2px color-mix(in srgb, var(--accent) 34%, transparent));
+}
+
+html.light .hero-cutout-img {
+  filter:
+    saturate(0.92)
+    contrast(1.03)
+    drop-shadow(0 12px 26px rgba(70, 115, 8, 0.16));
+}
+
 /* Custom scrollbars kept clean */
 ::-webkit-scrollbar {
   width: 8px;
@@ -160,6 +461,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-strong);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

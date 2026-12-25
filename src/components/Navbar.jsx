@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { m, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import ThemeToggle from './ThemeToggle';
@@ -9,6 +9,13 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
   const headerRef = useRef(null);
   const menuButtonRef = useRef(null);
   const firstMobileLinkRef = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -129,7 +136,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="hover-glow-btn inline-flex h-9 w-9 items-center justify-center border border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
+            className="hover-glow-btn inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -145,7 +152,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="absolute top-full right-0 left-0 z-50 border-t border-b border-[var(--border)] bg-[var(--bg-secondary)] shadow-xl md:hidden"
+            className="absolute top-full right-0 left-0 z-50 rounded-b-2xl border-t border-b border-[var(--border)] bg-[var(--bg-secondary)] shadow-xl md:hidden"
           >
             <ul className="flex flex-col px-4 py-2" role="list">
               {PROFILE.navLinks.map((item, idx) => {
@@ -175,6 +182,12 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
           </m.div>
         )}
       </AnimatePresence>
+      {/* 1px Scroll Progress Hairline */}
+      <m.div
+        aria-hidden="true"
+        style={{ scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress }}
+        className="pointer-events-none absolute right-0 bottom-0 left-0 h-[1.5px] origin-left bg-[var(--accent)]"
+      />
     </header>
   );
 }
