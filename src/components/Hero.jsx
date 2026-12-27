@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
+import MagneticCta from './MagneticCta';
 import heroPortraitCutout from '../assets/hero-portrait-cutout.png';
 
 const formatDhakaTime = () => {
@@ -20,16 +21,7 @@ const formatDhakaTime = () => {
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const sectionRef = useRef(null);
-  const ctaRef = useRef(null);
   const [dhakaTime, setDhakaTime] = useState(formatDhakaTime);
-
-  const ctaX = useMotionValue(0);
-  const ctaY = useMotionValue(0);
-  const springConfig = { stiffness: 320, damping: 20, mass: 0.4 };
-  const smoothCtaX = useSpring(ctaX, springConfig);
-  const smoothCtaY = useSpring(ctaY, springConfig);
-  const innerCtaX = useTransform(smoothCtaX, (v) => v * 0.35);
-  const innerCtaY = useTransform(smoothCtaY, (v) => v * 0.35);
 
   const parallaxX = useMotionValue(0);
   const parallaxY = useMotionValue(0);
@@ -38,22 +30,6 @@ export default function Hero() {
   const smoothParallaxY = useSpring(parallaxY, parallaxSpring);
   const haloX = useTransform(smoothParallaxX, (v) => v * -0.75);
   const haloY = useTransform(smoothParallaxY, (v) => v * -0.75);
-
-  const handleCtaPointerMove = (e) => {
-    if (prefersReducedMotion || e.pointerType === 'touch') return;
-    const el = ctaRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const offsetX = e.clientX - (rect.left + rect.width / 2);
-    const offsetY = e.clientY - (rect.top + rect.height / 2);
-    ctaX.set(Math.max(-9, Math.min(9, offsetX * 0.24)));
-    ctaY.set(Math.max(-6, Math.min(6, offsetY * 0.24)));
-  };
-
-  const handleCtaPointerLeave = () => {
-    ctaX.set(0);
-    ctaY.set(0);
-  };
 
   useEffect(() => {
     const tick = () => setDhakaTime(formatDhakaTime());
@@ -130,8 +106,8 @@ export default function Hero() {
             {...fadeUp(0.12)}
             className="font-display text-[2.35rem] leading-[1.05] font-bold tracking-[-0.03em] text-[var(--text-primary)] sm:text-5xl md:text-6xl lg:text-[4.35rem] lg:leading-[1.02] xl:text-[4.9rem]"
           >
-            <span className="block">{PROFILE.heroHeadlineLine1}</span>
-            <span className="mt-1 block text-[var(--accent-ink)]">
+            <span className="block tracking-[-0.025em]">{PROFILE.heroHeadlineLine1}</span>
+            <span className="mt-1 block tracking-[-0.052em] text-[var(--accent-ink)]">
               {PROFILE.heroHeadlineLine2}
             </span>
           </m.h1>
@@ -149,28 +125,14 @@ export default function Hero() {
             {...fadeUp(0.28)}
             className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:mt-9 sm:gap-3.5 lg:justify-start"
           >
-            <m.a
-              ref={ctaRef}
+            <MagneticCta
               href="#projects"
-              onPointerMove={handleCtaPointerMove}
-              onPointerLeave={handleCtaPointerLeave}
-              onPointerCancel={handleCtaPointerLeave}
-              whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
-              style={
-                prefersReducedMotion ? undefined : { x: smoothCtaX, y: smoothCtaY }
-              }
-              className="cta-shimmer group inline-flex items-center rounded-lg border border-transparent bg-[var(--accent)] px-4 py-3 font-mono-tech text-[11px] font-semibold tracking-wider text-[var(--accent-on-fill)] uppercase hover:bg-[var(--accent-hover)] sm:px-6 sm:py-3.5 sm:text-xs"
+              className="px-4 py-3 text-[11px] sm:px-6 sm:py-3.5 sm:text-xs"
+              innerClassName="gap-2"
             >
-              <m.span
-                style={
-                  prefersReducedMotion ? undefined : { x: innerCtaX, y: innerCtaY }
-                }
-                className="relative z-10 inline-flex items-center gap-2"
-              >
-                <span>Explore My Work</span>
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4" />
-              </m.span>
-            </m.a>
+              <span>Explore My Work</span>
+              <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-4 sm:w-4" />
+            </MagneticCta>
 
             <a
               href="#contact"

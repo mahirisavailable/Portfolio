@@ -7,7 +7,7 @@ export default function TechStack() {
   return (
     <section
       id="stack"
-      className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-20 sm:py-24"
+      className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <m.div
@@ -29,10 +29,10 @@ export default function TechStack() {
             {PROFILE.techStack.map((group) => (
               <div
                 key={group.category}
-                className="grid grid-cols-1 gap-4 px-6 py-6 sm:px-8 md:grid-cols-12 md:items-center"
+                className="grid grid-cols-1 gap-3 px-6 py-4 sm:px-8 sm:py-5 md:grid-cols-12 md:items-center"
               >
                 <div className="md:col-span-4">
-                  <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+                  <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
                     {group.category}
                   </h3>
                 </div>
@@ -41,7 +41,7 @@ export default function TechStack() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)]"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--bg-secondary)] px-3.5 py-1.5 font-mono-tech text-xs text-[var(--text-primary)] transition-colors hover:border-[var(--accent-ink)]"
                     >
                       <span
                         aria-hidden="true"

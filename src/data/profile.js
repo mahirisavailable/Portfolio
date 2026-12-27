@@ -65,7 +65,7 @@ export const PROFILE = {
     },
     {
       category: "Technologies",
-      items: ["Github" , "Unity", "VS Code", "Vercel"],
+      items: ["GitHub", "Unity", "VS Code", "Vercel"],
     },
     {
       category: "Focus Areas",
@@ -136,7 +136,7 @@ export const PROFILE = {
     {
       name: "WhatsApp",
       handle: "@mahirisbusy",
-      url: "https://wa.me/8801830570911",
+      url: "https://wa.me/mahirisbusy",
     },
     {
       name: "Instagram",
