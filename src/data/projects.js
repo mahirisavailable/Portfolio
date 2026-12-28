@@ -10,7 +10,7 @@ export const FEATURED_PROJECTS = [
     category: 'Game Development · University Project',
     team: 'Team of 2',
     description:
-      'A C-based implementation of the classic Pac-Man game, developed as a university project focusing on game logic, ghost behavior, and fundamental game development concepts.',
+      'A C-based implementation of the classic Pac-Man game, developed as a university project focusing on game logic, ghost behavior, and fundamental game development concepts',
     highlights: [
       'Built almost the entire game solo: menu system, ghost AI logic, scoring & high score',
       'Implemented Wormhole mode and the Tom & Jerry theme',
@@ -34,7 +34,7 @@ export const FEATURED_PROJECTS = [
     category: 'Game Development · Intra BUET Game Jam',
     team: 'Team of 4',
     description:
-      'A narrative detective game built around Degrees of Freedom, where interrogating suspects, gathering evidence, and solving puzzles progressively unlocks 1D, 2D, and 3D movement.',
+      'A narrative detective game built around Degrees of Freedom, where interrogating suspects, gathering evidence, and solving puzzles progressively unlocks 1D, 2D, and 3D movement',
     highlights: [
       'Wrote the main story & script and created 2D assets',
       'Built movement and collision logic in the game',
@@ -105,7 +105,7 @@ export const SECONDARY_PROJECTS = [
     title: 'Haalkhata',
     team: 'Team of 4',
     description:
-      'Inventory management system helping small retailers track stock levels, analyze sales patterns, and reduce both overstocking and unexpected stockouts.',
+      'Inventory management system helping small retailers track stock levels, analyze sales patterns, and reduce both overstocking and unexpected stockouts',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     links: {
       repo: 'https://github.com/rumman-reza/HaalKhata',

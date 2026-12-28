@@ -2,7 +2,6 @@ import { Suspense, lazy } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Expertise from './components/Expertise';
 import TechStack from './components/TechStack';
 import Projects from './components/Projects';
 import CompetitiveProgramming from './components/CompetitiveProgramming';
@@ -17,7 +16,6 @@ const CustomCursor = lazy(() => import('./components/CustomCursor'));
 const TRACKED_SECTIONS = [
   'hero',
   'about',
-  'expertise',
   'stack',
   'projects',
   'cp',
@@ -26,7 +24,6 @@ const TRACKED_SECTIONS = [
 ];
 
 const NAV_SECTION_MAP = {
-  expertise: 'about',
   stack: 'about',
   github: 'cp',
 };
@@ -58,7 +55,6 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <About />
-        <Expertise />
         <TechStack />
         <Projects />
         <CompetitiveProgramming />

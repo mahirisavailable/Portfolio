@@ -49,7 +49,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="overflow-x-clip border-b border-[var(--border)] bg-[var(--bg-primary)] py-20 sm:py-28"
+      className="overflow-x-clip border-b border-[var(--border)] bg-[var(--bg-secondary)] py-20 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <m.div
@@ -279,13 +279,13 @@ export default function Projects() {
                         ))}
                       </div>
 
-                      <div className="mt-3.5 flex flex-wrap items-center gap-3 border-t border-[var(--border)] pt-4 font-mono-tech text-[11px]">
+                      <div className="mt-3.5 -mb-2.5 flex flex-wrap items-center gap-x-5 gap-y-0.5 border-t border-[var(--border)] pt-1.5 font-mono-tech text-[11px] sm:mb-0 sm:gap-x-3 sm:pt-4">
                         {item.links.repo ? (
                           <a
                             href={item.links.repo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group/repo inline-flex items-center gap-1 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-ink)]"
+                            className="group/repo -mx-2 inline-flex min-h-[44px] items-center gap-1 px-2 text-[var(--text-secondary)] transition-colors hover:text-[var(--accent-ink)] sm:mx-0 sm:min-h-0 sm:px-0"
                           >
                             <BrandIcon
                               name="GitHub"
@@ -300,7 +300,7 @@ export default function Projects() {
                             href={item.links.demo}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group/demo inline-flex items-center gap-1 text-[var(--accent-ink)] hover:underline"
+                            className="group/demo -mx-2 inline-flex min-h-[44px] items-center gap-1 px-2 text-[var(--accent-ink)] hover:underline sm:mx-0 sm:min-h-0 sm:px-0"
                           >
                             <span>{item.links.demoLabel || "Live"}</span>
                             <ArrowUpRight className="h-3 w-3 transition-transform duration-200 group-hover/demo:translate-x-0.5 group-hover/demo:-translate-y-0.5" />
@@ -308,7 +308,7 @@ export default function Projects() {
                         ) : null}
 
                         {!item.links.repo && !item.links.demo && (
-                          <span className="text-[var(--text-muted)]">
+                          <span className="inline-flex min-h-[44px] items-center text-[var(--text-muted)] sm:min-h-0">
                             Links pending
                           </span>
                         )}

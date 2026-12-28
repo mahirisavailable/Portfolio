@@ -3,7 +3,7 @@ import { m, useMotionValue, useReducedMotion, useSpring, useTransform } from 'fr
 import { ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 import MagneticCta from './MagneticCta';
-import heroPortraitCutout from '../assets/hero-portrait-cutout.png';
+import heroPortraitCutout from '../assets/hero-portrait-cutout.webp';
 
 const formatDhakaTime = () => {
   try {

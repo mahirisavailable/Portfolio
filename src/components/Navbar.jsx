@@ -85,7 +85,7 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
             aria-hidden="true"
             className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] transition-transform duration-200 group-hover:scale-125"
           />
-          <span>{PROFILE.wordmark}.</span>
+          <span>{PROFILE.wordmark}</span>
         </a>
 
         {/* Desktop Nav */}
@@ -136,9 +136,9 @@ export default function Navbar({ activeSection, theme, onToggleTheme }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="hover-glow-btn inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
+            className="hover-glow-btn inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--text-primary)]"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
           </button>
         </div>
       </nav>

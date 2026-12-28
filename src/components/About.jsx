@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Download, FileText, X } from "lucide-react";
+import { Download, ExternalLink, FileText, X } from "lucide-react";
 import { PROFILE } from "../data/profile";
 import MagneticCta from "./MagneticCta";
 
@@ -8,6 +8,7 @@ export default function About() {
   const prefersReducedMotion = useReducedMotion();
   const [resumeOpen, setResumeOpen] = useState(false);
   const closeButtonRef = useRef(null);
+  const openTabLinkRef = useRef(null);
   const downloadLinkRef = useRef(null);
   const lastFocusedRef = useRef(null);
 
@@ -30,7 +31,11 @@ export default function About() {
       if (e.key === "Escape") {
         setResumeOpen(false);
       } else if (e.key === "Tab") {
-        const focusables = [downloadLinkRef.current, closeButtonRef.current].filter(Boolean);
+        const focusables = [
+          openTabLinkRef.current,
+          downloadLinkRef.current,
+          closeButtonRef.current,
+        ].filter(Boolean);
         if (focusables.length < 2) {
           e.preventDefault();
           closeButtonRef.current?.focus();
@@ -162,6 +167,17 @@ export default function About() {
 
                 <div className="flex items-center gap-2.5">
                   <a
+                    ref={openTabLinkRef}
+                    href={PROFILE.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover-glow-btn inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-3.5 py-2 font-mono-tech text-xs text-[var(--text-primary)]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>Open PDF</span>
+                  </a>
+
+                  <a
                     ref={downloadLinkRef}
                     href={PROFILE.resumeUrl}
                     download="Mahir_Ahmed_Resume.pdf"
@@ -195,14 +211,25 @@ export default function About() {
                     <p className="max-w-sm text-sm text-[var(--text-secondary)]">
                       Inline PDF preview is unavailable in this browser.
                     </p>
-                    <a
-                      href={PROFILE.resumeUrl}
-                      download="Mahir_Ahmed_Resume.pdf"
-                      className="inline-flex items-center gap-2 rounded-lg border border-transparent bg-[var(--accent)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
-                    >
-                      <Download className="h-3.5 w-3.5" />
-                      <span>Download Resume PDF</span>
-                    </a>
+                    <div className="flex flex-wrap items-center justify-center gap-2.5">
+                      <a
+                        href={PROFILE.resumeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover-glow-btn inline-flex items-center gap-2 rounded-lg border border-[var(--border-strong)] bg-[var(--bg-secondary)] px-4 py-2.5 font-mono-tech text-xs text-[var(--text-primary)]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        <span>Open in New Tab</span>
+                      </a>
+                      <a
+                        href={PROFILE.resumeUrl}
+                        download="Mahir_Ahmed_Resume.pdf"
+                        className="inline-flex items-center gap-2 rounded-lg border border-transparent bg-[var(--accent)] px-4 py-2.5 font-mono-tech text-xs font-semibold text-[var(--accent-on-fill)] transition-colors hover:bg-[var(--accent-hover)]"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span>Download Resume PDF</span>
+                      </a>
+                    </div>
                   </div>
                 </object>
               </div>

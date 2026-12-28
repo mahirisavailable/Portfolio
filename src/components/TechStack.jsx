@@ -7,7 +7,7 @@ export default function TechStack() {
   return (
     <section
       id="stack"
-      className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-16 sm:py-20"
+      className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-16 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <m.div
@@ -24,20 +24,23 @@ export default function TechStack() {
           <h2 className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
             What powers the builds
           </h2>
+          <p className="mt-3 text-base text-[var(--text-secondary)] sm:text-lg">
+            The languages, tools, and fundamentals behind my contests and projects.
+          </p>
 
           <div className="mt-10 divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-card)]">
             {PROFILE.techStack.map((group) => (
               <div
                 key={group.category}
-                className="grid grid-cols-1 gap-3 px-6 py-4 sm:px-8 sm:py-5 md:grid-cols-12 md:items-center"
+                className="grid grid-cols-1 gap-3 px-6 py-4 sm:px-8 sm:py-5 md:grid-cols-[180px_1fr] md:items-center md:gap-x-8"
               >
-                <div className="md:col-span-4">
+                <div>
                   <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
                     {group.category}
                   </h3>
                 </div>
 
-                <div className="flex flex-wrap gap-2.5 md:col-span-8">
+                <div className="flex flex-wrap gap-2.5">
                   {group.items.map((item) => (
                     <span
                       key={item}

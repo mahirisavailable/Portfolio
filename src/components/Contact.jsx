@@ -23,7 +23,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="border-b border-[var(--border)] bg-[var(--bg-secondary)] py-24 sm:py-32"
+      className="border-b border-[var(--border)] bg-[var(--bg-primary)] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <m.div
