@@ -44,7 +44,7 @@ A responsive personal portfolio for Mahir Ahmed, a BUET Computer Science student
 │   │   ├── CompetitiveProgramming.jsx
 │   │   ├── Contact.jsx          # Email mailto/copy and social directory
 │   │   ├── CustomCursor.jsx     # Pointer-fine custom reticle cursor
-│   │   ├── Footer.jsx           # Attribution, source link, back to top, watermark
+│   │   ├── Footer.jsx           # Attribution, back-to-top button, watermark
 │   │   ├── GitHubActivity.jsx   # Contribution heatmap and repo summary
 │   │   ├── Hero.jsx             # Headline, CTAs, portrait cutout, Dhaka live clock
 │   │   ├── MagneticCta.jsx      # Shared magnetic + shimmer primary CTA
@@ -83,7 +83,7 @@ A responsive personal portfolio for Mahir Ahmed, a BUET Computer Science student
 - **Competitive Programming** — Live Codeforces stats, interactive rating chart, ICPC milestone, and other judge profiles
 - **GitHub Activity** — Live contribution heatmap and public repository count
 - **Contact** — `mailto:` CTA, one-click email copy, and social directory
-- **Footer** — Attribution, portfolio source link, back-to-top button, and watermark
+- **Footer** — Attribution, back-to-top button, and watermark
 
 ## Live Data Integrations
 
